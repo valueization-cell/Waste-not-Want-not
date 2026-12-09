@@ -11,14 +11,44 @@ const ideas = [
 const form=document.querySelector("#idea-form");
 const input=document.querySelector("#item-search");
 const results=document.querySelector("#idea-results");
-function showIdeas(query){
+async function showIdeas(query){
   const q=query.trim().toLowerCase();
   if(!q){results.innerHTML='<p class="results-hint">Type an item or choose a material above to get started.</p>';return;}
-  const matches=ideas.filter(x=>x.terms.some(t=>t.includes(q)||q.includes(t))||x.name.toLowerCase().includes(q));
-  if(matches.length){
-    results.innerHTML=matches.map(x=>'<article class="idea-card"><span>'+x.tag+'</span><h3>'+x.name+'</h3><p>'+x.detail+'</p></article>').join("");
-  }else{
-    results.innerHTML='<article class="idea-card"><span>Start with a quick check</span><h3>'+escapeText(query)+'</h3><p>Check its condition, material type, and whether it can be safely cleaned or repaired. Search by a material name such as wood, glass, fabric, metal, or cardboard for more starter ideas.</p></article>';
+  results.innerHTML='<p class="results-hint">Finding practical reuse ideas…</p>';
+  try{
+    const response=await fetch("/api/reuse",{
+      method:"POST",
+      headers:{"Content-Type":"application/json"},
+      body:JSON.stringify({item:query.trim()})
+    });
+    const data=await response.json();
+    if(!response.ok) throw new Error(data.error||"AI unavailable");
+    const answer=data.result?.choices?.[0]?.message?.content
+      || data.result?.response
+      || data.result?.output_text;
+    if(typeof answer!=="string"||!answer.trim()) throw new Error("No AI response");
+    const article=document.createElement("article");
+    article.className="idea-card";
+    const tag=document.createElement("span");
+    tag.textContent="AI-GENERATED STARTER IDEAS";
+    const heading=document.createElement("h3");
+    heading.textContent="Ways to give it a new story";
+    const paragraph=document.createElement("p");
+    paragraph.textContent=answer.trim();
+    article.append(tag,heading,paragraph);
+    results.replaceChildren(article);
+    return;
+  }catch(error){
+    const matches=ideas.filter(x=>x.terms.some(t=>t.includes(q)||q.includes(t))||x.name.toLowerCase().includes(q));
+    const notice=document.createElement("p");
+    notice.className="results-hint";
+    notice.textContent="AI suggestions are temporarily unavailable. Showing our starter ideas instead.";
+    results.replaceChildren(notice);
+    if(matches.length){
+      results.insertAdjacentHTML("beforeend",matches.map(x=>'<article class="idea-card"><span>'+x.tag+'</span><h3>'+x.name+'</h3><p>'+x.detail+'</p></article>').join(""));
+    }else{
+      results.insertAdjacentHTML("beforeend",'<article class="idea-card"><span>Start with a quick check</span><h3>'+escapeText(query)+'</h3><p>Check its condition, material type, and whether it can be safely cleaned or repaired. Search by a material name such as wood, glass, fabric, metal, or cardboard for more starter ideas.</p></article>');
+    }
   }
 }
 function escapeText(value){return value.replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));}
