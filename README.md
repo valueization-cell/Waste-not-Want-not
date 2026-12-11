@@ -38,16 +38,17 @@ the browser falls back to the built-in starter suggestions.
 
 1. Connect this GitHub repository to a Cloudflare Pages project.
 2. Use branch `main` after the AI changes are merged.
-3. Use framework preset **None**, no build command, and output directory `/`.
+3. Use framework preset **None**, leave the build command blank, and set output directory `/`.
 4. Keep `wrangler.jsonc` in the repository root. It declares the Pages output
    directory and Workers AI binding.
 5. In the Pages project, confirm the Workers AI binding is available as
    `AI` (Workers & Pages → your Pages project → Settings → Functions → Bindings).
 6. Deploy and test the material finder with a sample item.
 
-Workers AI has a free daily allowance, but usage beyond the allowance can be
-billable. Review current Cloudflare pricing and usage before enabling production
-traffic. This project does not include a paid-plan upgrade or paid service setup.
+Workers AI is usage-priced by model and token volume. Do not assume requests are free:
+check the current account allowance and model pricing before enabling production
+traffic. The API limits input length and caps generated output at 900 tokens; the
+browser retains local starter suggestions as a fallback when AI is unavailable.
 
 ### API
 
