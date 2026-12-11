@@ -18,7 +18,7 @@
   <title>Waste Not Want Not | From Waste to Worth</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Fredoka:wght@500;600;700&family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="/styles.css">
   <script defer src="/app.js"></script>
 </head>
@@ -60,6 +60,19 @@
         <div class="art-label label-bottom">A NEW BEGINNING.</div>
         <div class="spark spark-one">✳</div><div class="spark spark-two">✦</div>
       </div>
+
+        <svg class="neon-pines" viewBox="0 0 520 210" role="img" aria-label="A row of glowing rainbow-colored pine trees" xmlns="http://www.w3.org/2000/svg">
+          <defs><filter id="pine-glow" x="-80%" y="-80%" width="260%" height="260%"><feGaussianBlur stdDeviation="4" result="blur"/><feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge></filter></defs>
+          <g fill="none" stroke-linejoin="round" stroke-linecap="round" stroke-width="4" filter="url(#pine-glow)">
+            <path stroke="#ff3b75" d="M35 205V158H17L35 132H22L42 104 62 132H49L67 158H49V205"/>
+            <path stroke="#ff8a32" d="M105 205V146H87L105 120H92L112 91 132 120H119L137 146H119V205"/>
+            <path stroke="#ffe84a" d="M178 205V158H160L178 132H165L185 104 205 132H192L210 158H192V205"/>
+            <path stroke="#70ff69" d="M252 205V139H234L252 112H239L259 82 279 112H266L284 139H266V205"/>
+            <path stroke="#42e8ff" d="M326 205V158H308L326 132H313L333 104 353 132H340L358 158H340V205"/>
+            <path stroke="#568cff" d="M399 205V146H381L399 120H386L406 91 426 120H413L431 146H413V205"/>
+            <path stroke="#c46bff" d="M470 205V158H452L470 132H457L477 104 497 132H484L502 158H484V205"/>
+          </g>
+        </svg>
       <div class="hero-bottom"><span>01 / THE IDEA</span><span>NOTHING WASTED. EVERYTHING MATTERS.</span><span>SCROLL TO EXPLORE ↓</span></div>
     </section>
 
@@ -85,18 +98,35 @@
     <section class="finder-section" id="find-a-use">
       <div class="section-kicker">03 / START WITH WHAT YOU HAVE</div>
       <div class="finder-heading"><h2>What item needs<br>a <em>new story?</em></h2><p>Choose a material or type an item to explore starter ideas. These are general suggestions—check local safety and recycling guidance before acting.</p></div>
-      <form class="finder" id="idea-form">
+      <div class="pond-search-stage" aria-label="Search for a new use with animated pond ripples">
+        <div class="pond-ripple ripple-one" aria-hidden="true"></div><div class="pond-ripple ripple-two" aria-hidden="true"></div><div class="pond-ripple ripple-three" aria-hidden="true"></div>
+        <form class="finder" id="idea-form">
         <label class="sr-only" for="item-search">Describe an item or material</label>
         <input id="item-search" name="item" type="search" placeholder="Try: wood scraps, glass jars, old t-shirts…" autocomplete="off">
         <button class="button button-primary" type="submit">Find ideas <span>↗</span></button>
       </form>
+        <p class="pond-hint"><span class="water-dot"></span> Drop an idea in the water. Watch new possibilities ripple out.</p>
+      </div>
       <div class="quick-picks" aria-label="Popular materials">
         <button type="button" data-search="wood">Wood scraps</button><button type="button" data-search="glass">Glass jars</button><button type="button" data-search="fabric">Fabric</button><button type="button" data-search="pallet">Pallets</button><button type="button" data-search="cardboard">Cardboard</button>
       </div>
       <div class="idea-results" id="idea-results" aria-live="polite"><p class="results-hint">Your ideas will appear here.</p></div>
     </section>
 
-    <section class="business-section" id="business">
+    
+    <section class="reuse-guide" id="reuse-guide" aria-labelledby="reuse-guide-title">
+      <div class="guide-topline"><span class="section-kicker">04 / THE SECOND-LIFE PLAYBOOK</span><span class="guide-note">A practical path from leftover to useful</span></div>
+      <div class="guide-heading"><h2 id="reuse-guide-title">Small steps.<br><em>Big second lives.</em></h2><p>Every project starts with a closer look. Follow this photo-led guide, then adapt the steps to your material, skill level, and tools.</p></div>
+      <div class="guide-grid">
+        <article class="guide-step"><div class="guide-photo"><img src="https://images.unsplash.com/photo-1581578731548-c64695cc6952?auto=format&fit=crop&w=1000&q=85" alt="Hands cleaning and preparing a reusable surface" loading="lazy"><span class="step-number">01</span></div><div class="guide-copy"><span class="step-kicker">LOOK CLOSELY</span><h3>Inspect what you have</h3><p>Identify the material, size, and condition. Look for cracks, sharp edges, mold, stains, old finishes, labels, or signs of chemical contamination.</p><ul><li>Separate items by material and condition.</li><li>Set aside anything unsafe or unidentified.</li></ul></div></article>
+        <article class="guide-step"><div class="guide-photo"><img src="https://images.unsplash.com/photo-1452860606245-08befc0ff44b?auto=format&fit=crop&w=1000&q=85" alt="Creative workbench with supplies ready for a project" loading="lazy"><span class="step-number">02</span></div><div class="guide-copy"><span class="step-kicker">PREPARE</span><h3>Clean, sort, and measure</h3><p>Use a cleaning method suitable for the material. Let everything dry fully, remove loose hardware only when safe, and measure usable pieces.</p><ul><li>Wear suitable gloves and eye protection when needed.</li><li>Never mix cleaning chemicals or use unknown containers for food.</li></ul></div></article>
+        <article class="guide-step"><div class="guide-photo"><img src="https://images.unsplash.com/photo-1513364776144-60967b0f800f?auto=format&fit=crop&w=1000&q=85" alt="Colorful art materials arranged for an upcycling project" loading="lazy"><span class="step-number">03</span></div><div class="guide-copy"><span class="step-kicker">IMAGINE</span><h3>Choose its next purpose</h3><p>Decide whether the best route is reuse, repair, upcycle, donate, or recycle. Start with the simplest useful idea before buying anything new.</p><ul><li>Sketch the idea and list only the tools you need.</li><li>Check local donation and recycling acceptance rules.</li></ul></div></article>
+        <article class="guide-step"><div class="guide-photo"><img src="https://images.unsplash.com/photo-1581091226825-a6a2a5aee158?auto=format&fit=crop&w=1000&q=85" alt="Hands carefully working on a repair project" loading="lazy"><span class="step-number">04</span></div><div class="guide-copy"><span class="step-kicker">MAKE IT</span><h3>Build, mend, or refresh</h3><p>Work in small stages. Test fit before fastening, follow tool instructions, and stop if the material behaves unexpectedly or the project needs specialist skills.</p><ul><li>Use the right fixings and protective equipment.</li><li>Do not use decorative projects as structural or safety-critical parts.</li></ul></div></article>
+        <article class="guide-step guide-step-wide"><div class="guide-photo"><img src="https://images.unsplash.com/photo-1529156069898-49953e39b3ac?auto=format&fit=crop&w=1200&q=85" alt="People sharing time together in a community" loading="lazy"><span class="step-number">05</span></div><div class="guide-copy"><span class="step-kicker">PASS IT FORWARD</span><h3>Share the new value</h3><p>Photograph the finished item, note the materials reused, and share it with the community. If it is not right for your project, offer it to someone who can use it or find an appropriate local recycling route.</p><ul><li>Show the before and after so others can learn.</li><li>Include dimensions, condition, and any safety notes when offering it.</li></ul></div></article>
+      </div>
+      <p class="guide-disclaimer">Project ideas are starting points, not safety certifications. Follow product labels, local waste rules, and qualified guidance for electrical, structural, chemical, or other higher-risk work.</p>
+    </section>
+<section class="business-section" id="business">
       <div class="business-art"><div class="stack stack-a"></div><div class="stack stack-b"></div><div class="stack stack-c"></div><div class="business-stamp">MATERIALS<br>HAVE VALUE</div></div>
       <div class="business-copy"><div class="section-kicker">04 / BUILT FOR BUSINESS TOO</div><h2>Surplus is not<br>the <em>end of the line.</em></h2><p class="lead">Construction, renovation, manufacturing, and retail businesses often have usable materials looking for their next destination.</p><ul class="business-list"><li>Organize surplus materials and listings</li><li>Explore reuse and donation pathways</li><li>Track diversion activity and impact estimates</li></ul><p class="price-note"><strong>Business Pro planned from $49/month.</strong><br><span>Pricing and features are subject to final launch confirmation. No payment is collected on this page.</span></p><a class="button button-light" href="mailto:yourfinancialadvisor13@gmail.com?subject=Business%20interest%20-%20Waste%20Not%20Want%20Not">I’m interested <span>↗</span></a></div>
     </section>
