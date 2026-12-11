@@ -68,6 +68,13 @@ document.querySelectorAll("[data-search]").forEach(button=>button.addEventListen
 const menu=document.querySelector(".menu-toggle"),nav=document.querySelector("#main-nav");
 menu.addEventListener("click",()=>{const open=menu.getAttribute("aria-expanded")==="true";menu.setAttribute("aria-expanded",String(!open));nav.classList.toggle("open",!open);});
 nav.querySelectorAll("a").forEach(a=>a.addEventListener("click",()=>{nav.classList.remove("open");menu.setAttribute("aria-expanded","false");}));
+document.addEventListener("keydown",event=>{
+  if(event.key==="Escape"&&menu.getAttribute("aria-expanded")==="true"){
+    nav.classList.remove("open");
+    menu.setAttribute("aria-expanded","false");
+    menu.focus();
+  }
+});
 document.querySelector("#year").textContent=new Date().getFullYear();
 
 // Photo-rich second-life library: searchable, filterable project starters.
@@ -86,7 +93,7 @@ function renderReuseLibrary(){
  const query=(librarySearch?.value||"").trim().toLowerCase();
  const filtered=reuseProjects.filter(project=>{
   const matchesCategory=activeLibraryFilter==="all"||project.category===activeLibraryFilter;
-  const haystack=[project.title,project.materials,project.route,project.level,project.steps].join(" ").toLowerCase();
+  const haystack=[project.title,project.materials,project.route,project.level,project.steps,project.safety].join(" ").toLowerCase();
   return matchesCategory&&(!query||haystack.includes(query));
  });
  libraryCount.textContent=String(filtered.length);
