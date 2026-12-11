@@ -66,6 +66,10 @@ const librarySearch=document.querySelector("#library-search");
 const libraryCount=document.querySelector("#library-count");
 let activeLibraryFilter="all";
 function libraryEscape(value){return String(value).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));}
+function libraryStepsHtml(value){
+ const parts=String(value).split(/(?<=[.!?])\s+|;\s+/).map(part=>part.trim()).filter(Boolean);
+ return '<div class="library-step-guide"><h4>Project steps</h4><ol>'+parts.map(part=>'<li>'+libraryEscape(part.replace(/[.!?]$/,''))+'</li>').join('')+'</ol></div>';
+}
 function renderReuseLibrary(){
  if(!libraryGrid)return;
  const query=(librarySearch?.value||"").trim().toLowerCase();
@@ -81,7 +85,7 @@ function renderReuseLibrary(){
    <div class="library-photo"><img src="${project.image}" alt="${libraryEscape(project.title)} project inspiration" loading="lazy" decoding="async"><span class="library-route">${libraryEscape(project.route)}</span></div>
    <div class="library-card-body"><div class="library-meta"><span>${libraryEscape(project.category)}</span><span>${libraryEscape(project.level)}</span></div>
     <h3>${libraryEscape(project.title)}</h3><p class="library-materials"><b>Start with:</b> ${libraryEscape(project.materials)}</p>
-    <details class="library-details"><summary>See the steps and safety notes <span aria-hidden="true">＋</span></summary><p>${libraryEscape(project.steps)}</p><p class="library-safety"><b>Safety:</b> ${libraryEscape(project.safety)}</p></details>
+    <details class="library-details"><summary>See the steps and safety notes <span aria-hidden="true">＋</span></summary>${libraryStepsHtml(project.steps)}<p class="library-safety"><b>Safety:</b> ${libraryEscape(project.safety)}</p></details>
    </div>
   </article>`).join("");
 }
