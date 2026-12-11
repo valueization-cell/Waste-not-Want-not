@@ -12,7 +12,7 @@ Open `index.html` in a browser. No build step or paid service is required.
 2. Select `valueization-cell/Waste-not-Want-not`.
 3. Use branch `main`.
 4. Choose **None** for the framework preset.
-5. Set the build command to `exit 0` (no build step is needed).
+5. Leave the build command blank (no build step is needed).
 6. Set the build output directory to `/`.
 7. Deploy. Cloudflare Pages will publish the static files.
 
