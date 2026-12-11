@@ -11,17 +11,25 @@ const ideas = [
 const form=document.querySelector("#idea-form");
 const input=document.querySelector("#item-search");
 const results=document.querySelector("#idea-results");
+let ideaRequestId=0;
+let ideaController=null;
 async function showIdeas(query){
   const q=query.trim().toLowerCase();
-  if(!q){results.innerHTML='<p class="results-hint">Type an item or choose a material above to get started.</p>';return;}
+  const requestId=++ideaRequestId;
+  if(ideaController) ideaController.abort();
+  if(!q){results.innerHTML='<p class="results-hint">Type an item or choose a material above to get started.</p>';results.removeAttribute("aria-busy");return;}
+  ideaController=new AbortController();
+  results.setAttribute("aria-busy","true");
   results.innerHTML='<p class="results-hint">Finding practical reuse ideas…</p>';
   try{
     const response=await fetch("/api/reuse",{
       method:"POST",
       headers:{"Content-Type":"application/json"},
-      body:JSON.stringify({item:query.trim()})
+      body:JSON.stringify({item:query.trim()}),
+      signal:ideaController.signal
     });
     const data=await response.json();
+    if(requestId!==ideaRequestId) return;
     if(!response.ok) throw new Error(data.error||"AI unavailable");
     const answer=data.result?.choices?.[0]?.message?.content
       || data.result?.response
@@ -37,8 +45,11 @@ async function showIdeas(query){
     paragraph.textContent=answer.trim();
     article.append(tag,heading,paragraph);
     results.replaceChildren(article);
+    results.removeAttribute("aria-busy");
     return;
   }catch(error){
+    if(error.name==="AbortError"||requestId!==ideaRequestId) return;
+    results.removeAttribute("aria-busy");
     const matches=ideas.filter(x=>x.terms.some(t=>t.includes(q)||q.includes(t))||x.name.toLowerCase().includes(q));
     const notice=document.createElement("p");
     notice.className="results-hint";
