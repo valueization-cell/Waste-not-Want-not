@@ -33,6 +33,7 @@
     <nav id="main-nav" class="main-nav" aria-label="Main navigation">
       <a href="#how-it-works">How it works</a>
       <a href="#find-a-use">Find a new use</a>
+      <a href="#reuse-library">Idea library</a>
       <a href="#business">For businesses</a>
       <a href="#community">Community</a>
       <a class="nav-cta" href="mailto:yourfinancialadvisor13@gmail.com?subject=Waste%20Not%20Want%20Not%20-%20Get%20involved">Get involved ↗</a>
@@ -100,7 +101,7 @@
       <div class="finder-heading"><h2>What item needs<br>a <em>new story?</em></h2><p>Choose a material or type an item to explore starter ideas. These are general suggestions—check local safety and recycling guidance before acting.</p></div>
       <div class="pond-search-stage" aria-label="Search for a new use with animated pond ripples">
         <div class="pond-ripple ripple-one" aria-hidden="true"></div><div class="pond-ripple ripple-two" aria-hidden="true"></div><div class="pond-ripple ripple-three" aria-hidden="true"></div>
-        <form class="finder" id="idea-form">
+        <form class="finder pond-active" id="idea-form">
         <label class="sr-only" for="item-search">Describe an item or material</label>
         <input id="item-search" name="item" type="search" placeholder="Try: wood scraps, glass jars, old t-shirts…" autocomplete="off">
         <button class="button button-primary" type="submit">Find ideas <span>↗</span></button>
@@ -126,13 +127,32 @@
       </div>
       <p class="guide-disclaimer">Project ideas are starting points, not safety certifications. Follow product labels, local waste rules, and qualified guidance for electrical, structural, chemical, or other higher-risk work.</p>
     </section>
-<section class="business-section" id="business">
+
+    <section class="library-section" id="reuse-library" aria-labelledby="library-title">
+      <div class="section-kicker">05 / THE REUSE IDEA LIBRARY</div>
+      <div class="library-heading"><div><h2 id="library-title">A second life for<br><em>almost anything.</em></h2><p>Browse practical, photo-led project starters. Search an item or filter by where you want to use it.</p></div><div class="library-count"><strong id="library-count">23</strong><span>PROJECT STARTERS</span></div></div>
+      <label class="library-search-label" for="library-search">Search the reuse library</label>
+      <div class="library-search-wrap"><span aria-hidden="true">⌕</span><input id="library-search" type="search" placeholder="Search jars, pallets, fabric, furniture…" autocomplete="off"></div>
+      <div class="library-filters" role="group" aria-label="Filter reuse projects">
+        <button type="button" class="library-filter is-active" data-library-filter="all" aria-pressed="true">All ideas</button>
+        <button type="button" class="library-filter" data-library-filter="home" aria-pressed="false">Home</button>
+        <button type="button" class="library-filter" data-library-filter="garden" aria-pressed="false">Garden</button>
+        <button type="button" class="library-filter" data-library-filter="furniture" aria-pressed="false">Furniture</button>
+        <button type="button" class="library-filter" data-library-filter="fashion" aria-pressed="false">Fashion</button>
+        <button type="button" class="library-filter" data-library-filter="building" aria-pressed="false">Building materials</button>
+        <button type="button" class="library-filter" data-library-filter="workshop" aria-pressed="false">Workshop</button>
+      </div>
+      <div class="library-grid" id="library-grid" aria-live="polite"></div>
+      <p class="library-footnote">These are educational project starters, not engineering, electrical, food-safety, or hazardous-material approvals. Check material condition and local rules before reuse.</p>
+    </section>
+
+    <section class="business-section" id="business">
       <div class="business-art"><div class="stack stack-a"></div><div class="stack stack-b"></div><div class="stack stack-c"></div><div class="business-stamp">MATERIALS<br>HAVE VALUE</div></div>
-      <div class="business-copy"><div class="section-kicker">04 / BUILT FOR BUSINESS TOO</div><h2>Surplus is not<br>the <em>end of the line.</em></h2><p class="lead">Construction, renovation, manufacturing, and retail businesses often have usable materials looking for their next destination.</p><ul class="business-list"><li>Organize surplus materials and listings</li><li>Explore reuse and donation pathways</li><li>Track diversion activity and impact estimates</li></ul><p class="price-note"><strong>Business Pro planned from $49/month.</strong><br><span>Pricing and features are subject to final launch confirmation. No payment is collected on this page.</span></p><a class="button button-light" href="mailto:yourfinancialadvisor13@gmail.com?subject=Business%20interest%20-%20Waste%20Not%20Want%20Not">I’m interested <span>↗</span></a></div>
+      <div class="business-copy"><div class="section-kicker">06 / BUILT FOR BUSINESS TOO</div><h2>Surplus is not<br>the <em>end of the line.</em></h2><p class="lead">Construction, renovation, manufacturing, and retail businesses often have usable materials looking for their next destination.</p><ul class="business-list"><li>Organize surplus materials and listings</li><li>Explore reuse and donation pathways</li><li>Track diversion activity and impact estimates</li></ul><p class="price-note"><strong>Business Pro planned from $49/month.</strong><br><span>Pricing and features are subject to final launch confirmation. No payment is collected on this page.</span></p><a class="button button-light" href="mailto:yourfinancialadvisor13@gmail.com?subject=Business%20interest%20-%20Waste%20Not%20Want%20Not">I’m interested <span>↗</span></a></div>
     </section>
 
     <section class="community-section" id="community">
-      <div class="section-kicker">05 / PEOPLE MAKE THE DIFFERENCE</div>
+      <div class="section-kicker">07 / PEOPLE MAKE THE DIFFERENCE</div>
       <div class="community-heading"><h2>Small actions.<br><em>Shared impact.</em></h2><p>A community for resourceful ideas, useful skills, and giving good things another chance.</p></div>
       <div class="community-panels">
         <article class="community-panel panel-photo"><span class="panel-tag">MAKE SOMETHING</span><div class="panel-graphic graphic-bottle"><span>RE<br>IMAGINE</span></div><h3>Show what you made.</h3><p>Share your repair, reuse, and upcycling projects.</p></article>
