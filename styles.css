@@ -101,3 +101,106 @@
 .pond-search-stage .finder,.pond-search-stage .pond-hint{z-index:2}
 @keyframes neon-rain-fall{0%{background-position:0 -30px,0 -70px,0 -110px,0 -150px;opacity:.15}45%{opacity:.9}100%{background-position:0 230px,0 190px,0 150px,0 110px;opacity:.15}}
 @media(prefers-reduced-motion:reduce){.pond-search-stage:after{animation:none!important}}
+
+
+/* Final visual polish: deeper rainbow forest and a glass-clear, pebbled neon pond. */
+.neon-pines{
+  height:430px;
+  bottom:-2px;
+  opacity:1;
+  filter:drop-shadow(0 0 7px rgba(255,255,255,.2)) drop-shadow(0 0 18px rgba(66,232,255,.13));
+  transform-origin:bottom center;
+}
+.hero{background:radial-gradient(ellipse at 50% 100%,rgba(26,79,57,.24),transparent 56%)}
+.hero-copy{position:relative;z-index:2}
+.hero-art{z-index:2}
+.hero h1,.intro-grid h2,.finder-heading h2,.business-copy h2,.community-heading h2,.closing-section h2,.guide-heading h2,.library-heading h2{
+  text-shadow:0 0 18px rgba(66,232,255,.11),0 0 28px rgba(196,107,255,.08);
+}
+.brand-mark,.brand-name{text-shadow:0 0 8px rgba(66,232,255,.35),0 0 18px rgba(196,107,255,.18)}
+.button-primary,.button-light,.nav-cta,.library-filter{
+  transition:transform .2s ease,box-shadow .2s ease,filter .2s ease;
+}
+.button-primary:hover,.button-light:hover,.nav-cta:hover{
+  transform:translateY(-2px);
+  box-shadow:0 0 18px rgba(112,255,105,.22),0 0 28px rgba(66,232,255,.15);
+}
+.pond-search-stage{
+  isolation:isolate;
+  overflow:hidden;
+  min-height:310px;
+  padding:78px 28px 34px;
+  border:1px solid rgba(226,255,250,.65);
+  border-radius:46% 54% 13% 15% / 17% 18% 9% 10%;
+  background:
+    linear-gradient(180deg,rgba(225,255,249,.82) 0%,rgba(139,211,207,.62) 40%,rgba(48,125,137,.66) 100%),
+    radial-gradient(ellipse at 50% 90%,#173f4a,transparent 68%);
+  box-shadow:inset 0 16px 32px rgba(255,255,255,.46),inset 0 -28px 38px rgba(9,42,53,.24),0 18px 48px rgba(6,34,39,.13);
+}
+.pond-search-stage:before{
+  z-index:0;
+  inset:auto 0 0;
+  height:48%;
+  border-radius:48% 52% 0 0 / 20% 20% 0 0;
+  background-color:#36545a;
+  background-image:
+    radial-gradient(ellipse 13px 8px at 5% 30%,#b9b39b 0 48%,#667b79 62%,transparent 74%),
+    radial-gradient(ellipse 9px 7px at 12% 74%,#8e9b8b 0 48%,#415d60 68%,transparent 78%),
+    radial-gradient(ellipse 17px 10px at 21% 48%,#d2c4a4 0 44%,#738681 63%,transparent 76%),
+    radial-gradient(ellipse 8px 6px at 30% 83%,#c6b99b 0 48%,#536c6c 68%,transparent 80%),
+    radial-gradient(ellipse 15px 9px at 39% 31%,#82958c 0 48%,#425e63 67%,transparent 79%),
+    radial-gradient(ellipse 11px 7px at 49% 73%,#d4c8aa 0 48%,#71857d 65%,transparent 78%),
+    radial-gradient(ellipse 18px 10px at 59% 43%,#9eaa97 0 48%,#526c6d 66%,transparent 78%),
+    radial-gradient(ellipse 9px 7px at 69% 82%,#d5c5a1 0 48%,#607777 66%,transparent 79%),
+    radial-gradient(ellipse 14px 9px at 78% 32%,#7e9189 0 48%,#405c62 67%,transparent 79%),
+    radial-gradient(ellipse 18px 10px at 89% 68%,#c7b99a 0 48%,#647c78 66%,transparent 79%),
+    radial-gradient(ellipse 8px 6px at 97% 28%,#e1d3b4 0 48%,#72837d 68%,transparent 80%),
+    linear-gradient(180deg,rgba(18,84,94,.18),rgba(8,42,54,.62));
+  background-size:100% 100%;
+  box-shadow:inset 0 14px 22px rgba(255,255,255,.2),inset 0 -10px 25px rgba(5,27,39,.3);
+}
+.pond-search-stage:after{
+  z-index:1;
+  inset:0;
+  opacity:.82;
+  background-image:
+    radial-gradient(ellipse 3px 8px at 9% 9%,rgba(255,255,255,.98) 0 42%,rgba(66,232,255,.76) 60%,transparent 100%),
+    radial-gradient(ellipse 2px 7px at 23% 0%,rgba(255,255,255,.98) 0 42%,rgba(196,107,255,.82) 62%,transparent 100%),
+    radial-gradient(ellipse 3px 9px at 39% 13%,rgba(255,255,255,.98) 0 42%,rgba(255,59,117,.8) 62%,transparent 100%),
+    radial-gradient(ellipse 2px 7px at 57% 3%,rgba(255,255,255,.98) 0 42%,rgba(112,255,105,.82) 62%,transparent 100%),
+    radial-gradient(ellipse 3px 8px at 74% 11%,rgba(255,255,255,.98) 0 42%,rgba(255,232,74,.82) 62%,transparent 100%),
+    radial-gradient(ellipse 2px 7px at 91% 4%,rgba(255,255,255,.98) 0 42%,rgba(86,140,255,.82) 62%,transparent 100%);
+  animation:neon-rain-fall 3.2s linear infinite;
+}
+.pond-search-stage .pond-ripple{
+  z-index:1;
+  width:72%;
+  height:175px;
+  border-width:2px;
+  backdrop-filter:blur(1px);
+}
+.pond-search-stage .ripple-two{width:58%;height:140px}
+.pond-search-stage .ripple-three{width:88%;height:205px}
+.pond-search-stage .finder,.pond-search-stage .pond-hint{position:relative;z-index:2}
+.pond-search-stage .finder.pond-active{
+  background:rgba(4,35,42,.91);
+  border-color:rgba(180,255,246,.9);
+  box-shadow:0 0 0 5px rgba(255,255,255,.14),0 0 28px rgba(66,232,255,.42),0 0 56px rgba(196,107,255,.18);
+}
+.pond-search-stage .finder.pond-active input{color:#f5ffff}
+.pond-search-stage .finder.pond-active .button{
+  background:linear-gradient(105deg,#ff8fc2,#ffe86c,#85ffb0,#5beaff,#a994ff);
+  box-shadow:0 0 18px rgba(91,234,255,.22);
+}
+.pond-hint{color:#eafff8;text-shadow:0 1px 8px rgba(4,35,42,.7)}
+.water-dot{background:#fff;box-shadow:0 0 8px #42e8ff,0 0 16px #c46bff}
+@media(max-width:650px){
+  .neon-pines{height:300px}
+  .pond-search-stage{min-height:260px;padding:48px 10px 24px;border-radius:28px}
+  .pond-search-stage:before{height:44%}
+  .pond-search-stage .pond-ripple{width:96%;height:130px}
+}
+@media(prefers-reduced-motion:reduce){
+  .neon-pines,.pond-search-stage:after{animation:none!important}
+  .button-primary,.button-light,.nav-cta,.library-filter{transition:none!important}
+}
