@@ -71,9 +71,9 @@
 .library-step-guide{margin-top:12px}.library-step-guide h4{margin:0 0 8px;color:#e7f6e8;font:600 13px Fredoka,sans-serif;letter-spacing:.2px}.library-step-guide ol{margin:0;padding-left:22px;display:grid;gap:8px}.library-step-guide li{padding-left:4px;color:#c2d6c8;font-size:11px;line-height:1.7}.library-step-guide li::marker{color:#80ffb8;font-weight:800}.library-details summary{padding:8px 0}.library-details[open] summary{margin-bottom:4px}
 
 
-/* Immersive neon woodland pond: transparent rain, spectral rings, and visible pebble bed */
-.neon-pines{height:245px;bottom:0;opacity:.98;filter:drop-shadow(0 0 7px rgba(255,255,255,.22))}
-@media(max-width:650px){.neon-pines{height:185px;bottom:8px}}
+/* Thick, towering, overlapping neon pine forest */
+.neon-pines{height:390px;bottom:0;opacity:1;filter:drop-shadow(0 0 9px rgba(255,255,255,.2));}
+@media(max-width:650px){.neon-pines{height:290px;bottom:0}}
 .pond-search-stage{min-height:260px;padding-top:72px;padding-bottom:32px;background:
  radial-gradient(ellipse at 50% 82%,rgba(18,54,66,.15),transparent 58%),
  linear-gradient(180deg,rgba(220,247,239,.55),rgba(80,157,155,.25) 54%,rgba(19,68,76,.20));}
