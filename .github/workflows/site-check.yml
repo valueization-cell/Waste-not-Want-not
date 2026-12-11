@@ -1,0 +1,39 @@
+name: Website checks
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  static-checks:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Check browser JavaScript syntax
+        run: node --check app.js
+      - name: Check page links and local assets
+        run: |
+          node --input-type=module <<'NODE'
+          import { readFileSync, existsSync } from 'node:fs';
+          const html = readFileSync('index.html', 'utf8');
+          const ids = new Set([...html.matchAll(/\\bid=["']([^"']+)["']/g)].map(m => m[1]));
+          const missingAnchors = [...html.matchAll(/href=["']#([^"']+)["']/g)]
+            .map(m => m[1]).filter(id => !ids.has(id));
+          const missingAssets = [...html.matchAll(/(?:src|href)=["']\\/([^"'#?]+\\.(?:css|js))["']/g)]
+            .map(m => m[1]).filter(path => !existsSync(path));
+          if (missingAnchors.length || missingAssets.length) {
+            console.error({ missingAnchors, missingAssets });
+            process.exit(1);
+          }
+          console.log('HTML anchors and local CSS/JS assets are valid.');
+          NODE
