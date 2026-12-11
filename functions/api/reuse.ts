@@ -2,6 +2,8 @@ interface Env {
   AI: {
     run: (model: string, input: {
       messages: Array<{ role: "system" | "user"; content: string }>;
+      chat_template_kwargs?: { enable_thinking?: boolean };
+      max_completion_tokens?: number;
     }) => Promise<unknown>;
   };
 }
@@ -53,7 +55,9 @@ export async function onRequestPost(context: {
           ].join(" ")
         },
         { role: "user", content: `Suggest safe ways to give this item a new use: ${item}` }
-      ]
+      ],
+      chat_template_kwargs: { enable_thinking: false },
+      max_completion_tokens: 900
     });
 
     return Response.json(
