@@ -20,7 +20,8 @@ jobs:
         with:
           node-version: 22
       - name: Check browser JavaScript syntax
-        run: node --check app.js
+        run: |
+          node --check app.js
           node --check supabase.js
       - name: Check pages, anchors, and local assets
         run: |
@@ -33,8 +34,9 @@ jobs:
           const localPages = ['styles.css', 'app.js', 'supabase.js', 'privacy.html', 'terms.html'];
           const missingAssets = localPages.filter(path => !existsSync(path));
           const app = readFileSync('app.js', 'utf8');
+          const backend = readFileSync('supabase.js', 'utf8');
           const requiredForms = ['business-interest-form', 'community-interest-form', 'signup-form', 'login-form', 'business-profile-form', 'material-listing-form', 'community-post-form', 'exchange-listing-form'];
-          const missingForms = requiredForms.filter(id => !html.includes('id="' + id + '"') || !app.includes('"' + id + '"'));
+          const missingForms = requiredForms.filter(id => !html.includes('id="' + id + '"') || !(app.includes('"' + id + '"') || backend.includes('"' + id + '"')));
           if (missingAnchors.length || missingAssets.length || missingForms.length) {
             console.error({ missingAnchors, missingAssets, missingForms });
             process.exit(1);
