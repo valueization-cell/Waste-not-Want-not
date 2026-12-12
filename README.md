@@ -4,14 +4,30 @@ A responsive, static website for Valuization Collective. The public site is desi
 
 ## Free hosting target: Cloudflare Pages
 
-1. Connect this GitHub repository to a Cloudflare Pages project.
-2. Use branch `main`.
-3. Choose framework preset **None**.
-4. Leave the build command blank.
-5. Set the build output directory to `/`.
-6. Deploy.
+This repository is a plain static website: no build command, package install, or paid hosting service is required.
 
-After deployment, add `valueization.com` and `www.valueization.com` under the Pages project's Custom Domains. Follow the DNS instructions Cloudflare displays. Do not delete existing DNS records until their purpose is confirmed, and preserve all MX/TXT records used for email.
+### Cloudflare Pages project settings
+
+- Git provider: GitHub
+- Repository: `valueization-cell/Waste-not-Want-not`
+- Production branch: `main`
+- Framework preset: `None`
+- Build command: leave blank
+- Build output directory: `/` (repository root)
+
+Connect the repository in Cloudflare Dashboard > Workers & Pages > Create application > Pages > Import an existing Git repository. Authorize the Cloudflare Workers & Pages GitHub App for this repository, then save and deploy. Git integration should automatically deploy later commits to `main`.
+
+### Custom domain
+
+After the first successful `*.pages.dev` deployment, open the Pages project > Custom domains > Set up a custom domain. Add both `valueization.com` and `www.valueization.com` and follow the DNS records Cloudflare generates. Do not manually invent a Pages CNAME target.
+
+The domain's nameservers were reported as changed to Cloudflare. Keep the existing MX, SPF, DKIM, DMARC, and Email Routing records intact while connecting the website. Do not delete records merely because they are not website records. The prior Wix A/CNAME records should only be replaced once the Pages project is deployed and Cloudflare provides the exact replacement instructions.
+
+Cloudflare's documented custom-domain flow is required: adding a DNS CNAME by itself without associating the hostname with the Pages project can leave the hostname inactive. See the [Cloudflare Pages Git integration guide](https://developers.cloudflare.com/pages/configuration/git-integration/) and [custom-domain guide](https://developers.cloudflare.com/pages/configuration/custom-domains/).
+
+### Deployment status
+
+A successful GitHub Actions static validation does not mean a Cloudflare production deployment exists. The Cloudflare Pages GitHub authorization, initial Pages project creation, first deployment, custom-domain association, DNS propagation, and HTTPS issuance must each be confirmed in the Cloudflare dashboard before the site is described as live.
 
 ## Current functionality
 
@@ -23,9 +39,11 @@ After deployment, add `valueization.com` and `www.valueization.com` under the Pa
 
 The material finder is an educational starting point, not a safety certification or professional assessment. Confirm material history, condition, and local reuse/recycling rules before acting.
 
-## Features not yet live
+## Features and current limits
 
-This static website does not currently store contact submissions, create user accounts, publish community posts, manage business listings, or process subscriptions/payments. Do not describe those as active services until a secure backend and end-to-end tests are in place.
+The site includes Supabase-backed free email/password accounts, user profiles, business registration, pending surplus-material submissions, community posts, and give/receive listings. Public feeds show approved records only. The Supabase database has row-level security policies and public impact totals are read only from records marked verified.
+
+Payments, paid subscription checkout, direct messaging, image uploads, automated sales outreach, and production account-confirmation testing are not yet live. Do not describe those as launched services until their respective end-to-end tests pass.
 
 ## Preservation and migration
 
