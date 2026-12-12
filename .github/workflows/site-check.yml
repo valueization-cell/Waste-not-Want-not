@@ -21,19 +21,28 @@ jobs:
           node-version: 22
       - name: Check browser JavaScript syntax
         run: node --check app.js
-      - name: Check page links and local assets
+      - name: Check pages, anchors, and local assets
         run: |
           node --input-type=module <<'NODE'
           import { readFileSync, existsSync } from 'node:fs';
           const html = readFileSync('index.html', 'utf8');
-          const ids = new Set([...html.matchAll(/\bid=["']([^"']+)["']/g)].map(m => m[1]));
+          const ids = new Set([...html.matchAll(/\\bid=["']([^"']+)["']/g)].map(m => m[1]));
           const missingAnchors = [...html.matchAll(/href=["']#([^"']+)["']/g)]
             .map(m => m[1]).filter(id => !ids.has(id));
-          const missingAssets = [...html.matchAll(/(?:src|href)=["']\/([^"'#?]+\.(?:css|js))["']/g)]
+          const missingAssets = [...html.matchAll(/(?:src|href)=["']\\/([^"'#?]+\\.(?:css|js|html))["']/g)]
             .map(m => m[1]).filter(path => !existsSync(path));
-          if (missingAnchors.length || missingAssets.length) {
-            console.error({ missingAnchors, missingAssets });
+          const app = readFileSync('app.js', 'utf8');
+          const requiredForms = ['business-interest-form', 'community-interest-form'];
+          const missingForms = requiredForms.filter(id => !html.includes('id="' + id + '"') || !app.includes('"' + id + '"'));
+          if (missingAnchors.length || missingAssets.length || missingForms.length) {
+            console.error({ missingAnchors, missingAssets, missingForms });
             process.exit(1);
           }
-          console.log('HTML anchors and local CSS/JS assets are valid.');
+          console.log('Page anchors, legal pages, local assets, and inquiry forms are valid.');
           NODE
+      - name: Confirm public site does not call metered AI
+        run: |
+          ! grep -q '/api/reuse' app.js
+          ! grep -q '"ai"' wrangler.jsonc
+          test ! -f functions/api/reuse.ts
+          echo "No paid AI endpoint or binding is configured."
