@@ -13,54 +13,40 @@ const input=document.querySelector("#item-search");
 const results=document.querySelector("#idea-results");
 let ideaRequestId=0;
 let ideaController=null;
-async function showIdeas(query){
+function showIdeas(query){
   const q=query.trim().toLowerCase();
-  const requestId=++ideaRequestId;
-  if(ideaController) ideaController.abort();
-  if(!q){results.innerHTML='<p class="results-hint">Type an item or choose a material above to get started.</p>';results.removeAttribute("aria-busy");return;}
-  ideaController=new AbortController();
-  results.setAttribute("aria-busy","true");
-  results.innerHTML='<p class="results-hint">Finding practical reuse ideas…</p>';
-  try{
-    const response=await fetch("/api/reuse",{
-      method:"POST",
-      headers:{"Content-Type":"application/json"},
-      body:JSON.stringify({item:query.trim()}),
-      signal:ideaController.signal
-    });
-    const data=await response.json();
-    if(requestId!==ideaRequestId) return;
-    if(!response.ok) throw new Error(data.error||"AI unavailable");
-    const answer=data.result?.choices?.[0]?.message?.content
-      || data.result?.response
-      || data.result?.output_text;
-    if(typeof answer!=="string"||!answer.trim()) throw new Error("No AI response");
+  if(!q){
+    results.innerHTML='<p class="results-hint">Type an item or choose a material above to get started.</p>';
+    results.removeAttribute("aria-busy");
+    return;
+  }
+  results.removeAttribute("aria-busy");
+  const terms=q.split(/\\s+/).filter(Boolean);
+  const matches=ideas.filter(item=>{
+    const searchable=[...item.terms,item.name,item.tag,item.detail].join(" ").toLowerCase();
+    return terms.some(term=>searchable.includes(term)) || item.terms.some(term=>term.includes(q));
+  });
+  const notice=document.createElement("p");
+  notice.className="results-hint";
+  notice.textContent="Free, on-device starter suggestions — no AI service, account, or paid API required. Check material condition and local rules before acting.";
+  results.replaceChildren(notice);
+  const cards=matches.length?matches:[{
+    name:query.trim(),
+    tag:"Start with a safe material check",
+    detail:"Identify the material and its previous use. Check for mold, chemical residue, sharp edges, cracks, and unknown coatings. If it is clean and sound, consider repair, storage, donation, or a local recycling route. Search a material such as wood, glass, fabric, metal, cardboard, plastic, or masonry for more targeted ideas."
+  }];
+  cards.forEach(item=>{
     const article=document.createElement("article");
     article.className="idea-card";
     const tag=document.createElement("span");
-    tag.textContent="AI-GENERATED STARTER IDEAS";
+    tag.textContent=item.tag;
     const heading=document.createElement("h3");
-    heading.textContent="Ways to give it a new story";
+    heading.textContent=item.name;
     const paragraph=document.createElement("p");
-    paragraph.textContent=answer.trim();
+    paragraph.textContent=item.detail;
     article.append(tag,heading,paragraph);
-    results.replaceChildren(article);
-    results.removeAttribute("aria-busy");
-    return;
-  }catch(error){
-    if(error.name==="AbortError"||requestId!==ideaRequestId) return;
-    results.removeAttribute("aria-busy");
-    const matches=ideas.filter(x=>x.terms.some(t=>t.includes(q)||q.includes(t))||x.name.toLowerCase().includes(q));
-    const notice=document.createElement("p");
-    notice.className="results-hint";
-    notice.textContent="AI suggestions are temporarily unavailable. Showing our starter ideas instead.";
-    results.replaceChildren(notice);
-    if(matches.length){
-      results.insertAdjacentHTML("beforeend",matches.map(x=>'<article class="idea-card"><span>'+x.tag+'</span><h3>'+x.name+'</h3><p>'+x.detail+'</p></article>').join(""));
-    }else{
-      results.insertAdjacentHTML("beforeend",'<article class="idea-card"><span>Start with a quick check</span><h3>'+escapeText(query)+'</h3><p>Check its condition, material type, and whether it can be safely cleaned or repaired. Search by a material name such as wood, glass, fabric, metal, or cardboard for more starter ideas.</p></article>');
-    }
-  }
+    results.append(article);
+  });
 }
 function escapeText(value){return value.replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));}
 form.addEventListener("submit",e=>{e.preventDefault();showIdeas(input.value);});
