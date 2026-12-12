@@ -161,7 +161,17 @@
 
     <section class="business-section" id="business">
       <div class="business-art"><div class="stack stack-a"></div><div class="stack stack-b"></div><div class="stack stack-c"></div><div class="business-stamp">MATERIALS<br>HAVE VALUE</div></div>
-      <div class="business-copy"><div class="section-kicker">06 / BUILT FOR BUSINESS TOO</div><h2>Surplus is not<br>the <em>end of the line.</em></h2><p class="lead">Construction, renovation, manufacturing, and retail businesses often have usable materials looking for their next destination.</p><ul class="business-list"><li>Organize surplus materials and listings</li><li>Explore reuse and donation pathways</li><li>Track diversion activity and impact estimates</li></ul><p class="price-note"><strong>Business Pro planned from $49/month.</strong><br><span>Pricing and features are subject to final launch confirmation. No payment is collected on this page.</span></p><a class="button button-light" href="mailto:valueization@gmail.com?subject=Business%20interest%20-%20Waste%20Not%20Want%20Not">I’m interested <span>↗</span></a></div>
+      <div class="business-copy"><div class="section-kicker">06 / BUILT FOR BUSINESS TOO</div><h2>Surplus is not<br>the <em>end of the line.</em></h2><p class="lead">Construction, renovation, manufacturing, and retail businesses often have usable materials looking for their next destination.</p><ul class="business-list"><li>Organize surplus materials and listings</li><li>Explore reuse and donation pathways</li><li>Track diversion activity and impact estimates</li></ul><p class="price-note"><strong>Business Pro planned from $49/month.</strong><br><span>Pricing and features are subject to final launch confirmation. No payment is collected on this page.</span></p>
+        <form class="interest-form" id="business-interest-form">
+          <h3>Tell us about your surplus</h3>
+          <label>Business name<input name="company" autocomplete="organization" required></label>
+          <label>Your name<input name="contact" autocomplete="name" required></label>
+          <label>Email address<input name="email" type="email" autocomplete="email" required></label>
+          <label>Business type<select name="businessType" required><option value="">Choose one</option><option>Construction / renovation</option><option>Manufacturing</option><option>Retail</option><option>Other</option></select></label>
+          <label>What materials do you have?<textarea name="materials" rows="3" placeholder="Example: clean lumber offcuts, cabinets, fixtures…" required></textarea></label>
+          <button class="button button-light" type="submit">Prepare business inquiry ↗</button>
+          <p class="form-note">This opens an email draft on your device. The website does not upload or store this information.</p>
+        </form></div>
     </section>
 
     <section class="community-section" id="community">
@@ -172,8 +182,17 @@
         <article class="community-panel panel-green"><span class="panel-tag">PASS IT ON</span><div class="panel-graphic graphic-hands">↗</div><h3>Give useful things a next stop.</h3><p>Connect usable items with people and organizations that can put them to work.</p></article>
         <article class="community-panel panel-dark"><span class="panel-tag">LEARN TOGETHER</span><div class="panel-graphic graphic-spark">✳</div><h3>Ideas grow when shared.</h3><p>Discover practical inspiration and learn from your community.</p></article>
       </div>
-      <p class="launch-note">Community accounts, public listings, and live messaging are still being built. Contact us to help shape the launch.</p>
-      <a class="text-link" href="mailto:valueization@gmail.com?subject=Community%20launch%20interest">Join the early community list →</a>
+      <p class="launch-note">Community accounts, public listings, and live messaging are still being built. This early-interest form opens an email draft; it does not create an account.</p>
+      <form class="interest-form community-interest-form" id="community-interest-form">
+        <h3>Help shape the community</h3>
+        <div class="interest-form-row">
+          <label>Your name<input name="name" autocomplete="name" required></label>
+          <label>Email address<input name="email" type="email" autocomplete="email" required></label>
+        </div>
+        <label>What interests you most?<select name="interest"><option>Sharing reuse and upcycling projects</option><option>Giving and receiving useful items</option><option>Learning repair skills</option><option>Helping local community needs</option></select></label>
+        <button class="button button-primary" type="submit">Prepare community message ↗</button>
+        <p class="form-note">Nothing is sent automatically or saved on this website.</p>
+      </form>
     </section>
 
     <section class="closing-section">
