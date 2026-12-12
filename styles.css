@@ -276,3 +276,10 @@
 .public-card small{color:#89a394;font-size:10px}
 .account-section [hidden]{display:none!important}
 @media(max-width:700px){.account-section{padding:78px 7%}.account-heading{grid-template-columns:1fr;gap:18px}.account-auth,.account-tools,.public-content{grid-template-columns:1fr}.account-tools .account-form:last-child{grid-column:auto}.account-form{padding:17px}}
+
+
+.verified-impact{display:flex;flex-wrap:wrap;gap:12px;margin:22px 0 28px}
+.verified-impact>p{margin:0;color:#a9c0b0;font-size:12px;line-height:1.7}
+.verified-impact-item{display:grid;gap:5px;min-width:150px;padding:14px 16px;border:1px solid rgba(112,255,105,.3);border-radius:12px;background:rgba(5,18,12,.48)}
+.verified-impact-item b{color:#8dffb6;font:600 20px Fredoka,sans-serif}
+.verified-impact-item small{color:#a8b9ac;font-size:9px;text-transform:capitalize;letter-spacing:.5px}
