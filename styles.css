@@ -316,3 +316,64 @@ body{
 .closing-section{background:radial-gradient(ellipse at 50% 100%,rgba(20,62,104,.5) 0,rgba(2,5,18,.1) 65%)}
 .site-footer{background:rgba(2,5,18,.58);backdrop-filter:blur(10px)}
 @media(max-width:650px){body{background-attachment:scroll;background-position:center top;background-size:auto 100vh}.hero{background:rgba(2,5,18,.32)}}
+
+
+/* Site-wide neon landscape: keep the forest, Earth glow, and water reflection visible between sections. */
+html{background:#030313}
+body{
+  min-height:100vh;
+  background-color:#030313;
+  background-image:
+    linear-gradient(180deg,rgba(2,5,18,.16) 0%,rgba(2,5,18,.28) 52%,rgba(2,5,18,.18) 100%),
+    url('/assets/neon-water-world.svg?v=2');
+  background-position:center center;
+  background-size:cover;
+  background-repeat:no-repeat;
+  background-attachment:fixed;
+}
+.site-header{
+  background:rgba(3,7,20,.72);
+  border-bottom-color:rgba(0,238,255,.26);
+  backdrop-filter:blur(16px);
+}
+.hero{background:linear-gradient(90deg,rgba(2,5,18,.38),rgba(2,5,18,.12))}
+.intro-section,
+.reuse-guide,
+.library-section,
+.account-section,
+.impact-section,
+.community-section{
+  background:linear-gradient(145deg,rgba(3,10,27,.78),rgba(4,18,28,.68))!important;
+  backdrop-filter:blur(3px);
+}
+.finder-section{
+  background:linear-gradient(180deg,rgba(3,10,28,.78),rgba(4,17,31,.74))!important;
+  color:#f2f0e6;
+}
+.finder-section .section-kicker{color:#b8ff45}
+.finder-heading p{color:#c1d3dc}
+.finder input{background:rgba(245,250,255,.96);color:#14202b}
+.quick-picks button{border-color:rgba(0,238,255,.5);color:#d8f8ff}
+.quick-picks button:hover{background:rgba(0,238,255,.14)}
+.business-section{background:transparent}
+.business-art{background:linear-gradient(145deg,rgba(3,12,28,.5),rgba(7,28,43,.46))}
+.business-stamp{background:rgba(3,15,29,.78);backdrop-filter:blur(8px)}
+.business-copy{background:rgba(4,12,29,.78);backdrop-filter:blur(12px)}
+.community-panel{box-shadow:0 12px 45px rgba(0,0,0,.3)}
+.closing-section{
+  background:radial-gradient(ellipse at 50% 100%,rgba(20,62,104,.48) 0,rgba(2,5,18,.32) 65%);
+}
+.site-footer{background:rgba(2,5,18,.72);backdrop-filter:blur(12px)}
+.path-card,.account-form,.interest-form{
+  background-color:rgba(5,18,29,.72);
+  border-color:rgba(66,232,255,.22);
+}
+@media(max-width:650px){
+  body{
+    background-attachment:fixed;
+    background-position:center center;
+    background-size:cover;
+  }
+  .main-nav{background:rgba(3,9,24,.96)}
+  .hero{background:linear-gradient(180deg,rgba(2,5,18,.28),rgba(2,5,18,.46))}
+}
