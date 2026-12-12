@@ -5,9 +5,11 @@
 - Static website source is in this repository and requires no paid website builder.
 - The material finder now uses local browser-side suggestions only. It does not call a paid AI API.
 - The photo-led reuse library includes searchable, filterable project starters with steps and safety notes.
-- Business and community interest forms prepare email drafts in the visitor's own email app. They do not submit data to a server or create accounts.
-- Privacy and preliminary terms pages are linked in the footer.
-- An impact section explains future verified reporting without publishing fabricated totals.
+- Business and community interest forms prepare email drafts in the visitor's own email app.
+- Supabase-backed free email/password accounts are implemented, with profile, business, material, community-post, and give/receive submission forms.
+- New user submissions remain pending; public feeds query only approved records.
+- Privacy and terms pages are linked in the footer.
+- The impact feed reads verified records only and does not publish fabricated totals.
 - GitHub Actions runs static checks on pushes to `main`.
 
 ## Hosting
@@ -26,4 +28,4 @@ A successful GitHub Actions check confirms repository checks only. It does not, 
 
 ## Important boundaries
 
-This is a static public website foundation. It does not currently store user submissions, create accounts, publish community posts, manage business listings, or process payments. Do not claim those features are active until a secure backend exists and end-to-end tests pass. Never overwrite or retire the prior app or its data as part of this site deployment.
+The public site now has a Supabase-backed account and submission foundation. The browser forms and database schema pass static checks and the database security review. End-to-end account confirmation, real user submission, moderation, Cloudflare production deployment, and custom-domain routing still require live verification. Payments, direct messaging, image uploads, and automated outreach are not live. Never overwrite or retire the prior app or its data as part of this site deployment.
