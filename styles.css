@@ -218,3 +218,16 @@
 .community-interest-form{margin-top:28px;max-width:720px;background:rgba(17,39,27,.78)}
 .interest-form-row{display:grid;grid-template-columns:1fr 1fr;gap:12px}
 @media(max-width:650px){.interest-form{padding:17px}.interest-form-row{grid-template-columns:1fr}.interest-form .button{width:100%;justify-content:center}}
+
+
+.footer-legal-links{display:inline-flex;gap:16px;flex-wrap:wrap}
+.footer-legal-links a,.legal-page a{color:var(--neon-cyan);text-decoration:underline;text-underline-offset:3px}
+.legal-body{min-height:100vh}
+.legal-page{width:min(900px,86%);margin:0 auto;padding:78px 0 100px}
+.legal-page h1{font:600 clamp(48px,7vw,78px)/1 Fredoka,sans-serif;letter-spacing:-2px;background:linear-gradient(100deg,#ff3b75,#ffb13b,#ffe84a,#70ff69,#42e8ff,#568cff,#c46bff);-webkit-background-clip:text;background-clip:text;color:transparent;margin:24px 0}
+.legal-page h1 em{font-style:normal}
+.legal-page h2{margin:34px 0 10px;color:#c8ffd8;font:600 23px Fredoka,sans-serif}
+.legal-page p{max-width:760px;color:#c1d0c5;font-size:14px;line-height:1.85}
+.legal-page .legal-lead{font-size:18px;color:#edf7ed;line-height:1.7;margin:0 0 38px}
+.legal-page .legal-note{margin-top:42px;padding:16px 18px;border-left:2px solid #ffbf66;background:rgba(255,191,102,.06);color:#d8c9a9;font-size:12px}
+@media(max-width:650px){.legal-page{width:86%;padding:58px 0 75px}.legal-page p{font-size:13px}.legal-page h2{font-size:21px}.footer-legal-links{gap:12px}}
