@@ -6,6 +6,8 @@
 - The material finder now uses local browser-side suggestions only. It does not call a paid AI API.
 - The photo-led reuse library includes searchable, filterable project starters with steps and safety notes.
 - Business and community interest forms prepare email drafts in the visitor's own email app. They do not submit data to a server or create accounts.
+- Privacy and preliminary terms pages are linked in the footer.
+- An impact section explains future verified reporting without publishing fabricated totals.
 - GitHub Actions runs static checks on pushes to `main`.
 
 ## Hosting
