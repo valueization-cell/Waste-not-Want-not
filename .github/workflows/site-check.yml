@@ -31,17 +31,19 @@ jobs:
           const ids = new Set([...html.matchAll(/id="([^"]+)"/g)].map(m => m[1]));
           const missingAnchors = [...html.matchAll(/href="#([^"]+)"/g)]
             .map(m => m[1]).filter(id => !ids.has(id));
-          const localPages = ['styles.css', 'app.js', 'supabase.js', 'privacy.html', 'terms.html'];
+          const localPages = ['styles.css', 'app.js', 'supabase.js', 'privacy.html', 'terms.html', 'assets/neon-water-world.svg'];
           const missingAssets = localPages.filter(path => !existsSync(path));
+          const css = readFileSync('styles.css', 'utf8');
           const app = readFileSync('app.js', 'utf8');
           const backend = readFileSync('supabase.js', 'utf8');
           const requiredForms = ['business-interest-form', 'community-interest-form', 'signup-form', 'login-form', 'business-profile-form', 'material-listing-form', 'community-post-form', 'exchange-listing-form'];
+          const missingVisuals = !css.includes('/assets/neon-water-world.svg') || !html.includes('/assets/neon-water-world.svg?v=2');
           const missingForms = requiredForms.filter(id => !html.includes('id="' + id + '"') || !(app.includes('"' + id + '"') || backend.includes('"' + id + '"')));
-          if (missingAnchors.length || missingAssets.length || missingForms.length) {
-            console.error({ missingAnchors, missingAssets, missingForms });
+          if (missingAnchors.length || missingAssets.length || missingForms.length || missingVisuals) {
+            console.error({ missingAnchors, missingAssets, missingForms, missingVisuals });
             process.exit(1);
           }
-          console.log('Page anchors, legal pages, local assets, and inquiry forms are valid.');
+          console.log('Page anchors, legal pages, local assets, inquiry forms, and neon background are valid.');
           NODE
       - name: Confirm public site does not call metered AI
         run: |
