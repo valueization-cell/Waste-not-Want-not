@@ -158,6 +158,18 @@
             <button class="button button-primary" type="submit">Submit material listing</button>
             <p class="form-note">Listings are pending review and are not public until approved.</p>
           </form>
+          <form class="account-form" id="exchange-listing-form">
+            <h3>Give or request useful items</h3>
+            <label>Listing type<select name="listing_type"><option value="offer">I can give an item</option><option value="request">I am looking for an item</option></select></label>
+            <label>Item title<input name="title" required maxlength="180"></label>
+            <label>Material type<input name="material_type" required maxlength="100"></label>
+            <label>Condition<select name="condition"><option value="unknown">Unknown</option><option value="new">New</option><option value="good">Good</option><option value="fair">Fair</option><option value="repairable">Repairable</option></select></label>
+            <label>City<input name="city" maxlength="100"></label>
+            <label>State / region<input name="region" maxlength="100"></label>
+            <label>Description<textarea name="description" rows="3" maxlength="3000"></textarea></label>
+            <button class="button button-primary" type="submit">Submit give / receive listing</button>
+            <p class="form-note">Listings are private until approved. Arrange exchanges safely and independently.</p>
+          </form>
           <form class="account-form" id="community-post-form">
             <h3>Share a community idea</h3>
             <label>Post title<input name="title" required maxlength="180"></label>
@@ -171,6 +183,7 @@
       <div class="public-content">
         <div><h3>Community inspiration</h3><div id="public-posts" class="public-list"><p class="form-note">Approved community posts will appear here.</p></div></div>
         <div><h3>Available surplus materials</h3><div id="public-materials" class="public-list"><p class="form-note">Approved material listings will appear here.</p></div></div>
+        <div><h3>Give and receive</h3><div id="public-exchanges" class="public-list"><p class="form-note">Approved community exchanges will appear here.</p></div></div>
       </div>
     </section>
 
