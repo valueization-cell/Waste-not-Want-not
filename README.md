@@ -17,6 +17,19 @@ This repository is a plain static website: no build command, package install, or
 
 Connect the repository in Cloudflare Dashboard > Workers & Pages > Create application > Pages > Import an existing Git repository. Authorize the Cloudflare Workers & Pages GitHub App for this repository, then save and deploy. Git integration should automatically deploy later commits to `main`.
 
+### Automated Cloudflare Pages deployment
+
+The repository now includes `.github/workflows/cloudflare-pages-deploy.yml`. After the two GitHub Actions repository secrets below are configured, each push to `main` runs Wrangler to create the Pages project if needed and deploy the repository root. The workflow deliberately skips publishing when either secret is absent.
+
+Required GitHub repository secrets (Settings > Secrets and variables > Actions):
+
+- `CF_API_TOKEN`: a Cloudflare API token with Account > Cloudflare Pages > Edit permission (and Account > Account Settings > Read if prompted by the token template).
+- `CLOUDFLARE_ACCOUNT_ID`: the Cloudflare account ID for the account that contains the `valueization.com` zone.
+
+Create the token in Cloudflare > My Profile > API Tokens. Do not put the token in source files, commit it, or send it in chat. After both secrets are saved, use GitHub Actions > Deploy Cloudflare Pages > Run workflow, or push a new commit to `main`. The first successful deploy should produce `https://waste-not-want-not.pages.dev`.
+
+Then add `valueization.com` and `www.valueization.com` under the Pages project > Custom domains. Cloudflare must associate the hostnames with this Pages project; do not point DNS at an invented CNAME. Preserve mail-related DNS records. Check the exact DNS records Cloudflare presents before replacing the old Wix website records.
+
 ### Custom domain
 
 After the first successful `*.pages.dev` deployment, open the Pages project > Custom domains > Set up a custom domain. Add both `valueization.com` and `www.valueization.com` and follow the DNS records Cloudflare generates. Do not manually invent a Pages CNAME target.
