@@ -29,6 +29,11 @@ Cloudflare's documented custom-domain flow is required: adding a DNS CNAME by it
 
 A successful GitHub Actions static validation does not mean a Cloudflare production deployment exists. The Cloudflare Pages GitHub authorization, initial Pages project creation, first deployment, custom-domain association, DNS propagation, and HTTPS issuance must each be confirmed in the Cloudflare dashboard before the site is described as live.
 
+
+## Current visual theme
+
+The public site's neon landscape is stored in `assets/neon-water-world.svg` and loaded as a shared fixed background. The forest, luminous Earth colors, and rainbow water reflections remain visible through translucent content sections on desktop and mobile. The existing living-pond finder, navigation, content, and Supabase-connected forms are retained. The home page preloads the background and versions the CSS/background URLs to reduce stale-cache display.
+
 ## Current functionality
 
 - Responsive public-facing website and mobile navigation.
