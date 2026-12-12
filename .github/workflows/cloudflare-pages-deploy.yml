@@ -32,7 +32,7 @@ jobs:
           node-version: 22
 
       - name: Create Pages project if needed, then deploy
-        if: ${{ env.CF_API_TOKEN != '' && env.CLOUDFLARE_ACCOUNT_ID != '' }}
+        if: ${{ env.CLOUDFLARE_API_TOKEN != '' && env.CLOUDFLARE_ACCOUNT_ID != '' }}
         run: |
           npx --yes wrangler@latest pages project create "$PROJECT_NAME" --production-branch main || true
           npx --yes wrangler@latest pages deploy . --project-name "$PROJECT_NAME" --branch main
