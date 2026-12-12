@@ -33,7 +33,7 @@ jobs:
           const localPages = ['styles.css', 'app.js', 'supabase.js', 'privacy.html', 'terms.html'];
           const missingAssets = localPages.filter(path => !existsSync(path));
           const app = readFileSync('app.js', 'utf8');
-          const requiredForms = ['business-interest-form', 'community-interest-form', 'signup-form', 'login-form', 'business-profile-form', 'material-listing-form', 'community-post-form'];
+          const requiredForms = ['business-interest-form', 'community-interest-form', 'signup-form', 'login-form', 'business-profile-form', 'material-listing-form', 'community-post-form', 'exchange-listing-form'];
           const missingForms = requiredForms.filter(id => !html.includes('id="' + id + '"') || !app.includes('"' + id + '"'));
           if (missingAnchors.length || missingAssets.length || missingForms.length) {
             console.error({ missingAnchors, missingAssets, missingForms });
