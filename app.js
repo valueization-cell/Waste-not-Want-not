@@ -112,7 +112,7 @@ function prepareEmailDraft(formId,subject,fieldNames){
   event.preventDefault();
   if(!form.reportValidity())return;
   const data=new FormData(form);
-  const body=fieldNames.map(([key,label])=>label+": "+String(data.get(key)||"").trim()).join("\\n");
+  const body=fieldNames.map(([key,label])=>label+": "+String(data.get(key)||"").trim()).join("\n");
   const href="mailto:valueization@gmail.com?subject="+encodeURIComponent(subject)+"&body="+encodeURIComponent(body);
   window.location.href=href;
  });
