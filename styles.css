@@ -231,3 +231,18 @@
 .legal-page .legal-lead{font-size:18px;color:#edf7ed;line-height:1.7;margin:0 0 38px}
 .legal-page .legal-note{margin-top:42px;padding:16px 18px;border-left:2px solid #ffbf66;background:rgba(255,191,102,.06);color:#d8c9a9;font-size:12px}
 @media(max-width:650px){.legal-page{width:86%;padding:58px 0 75px}.legal-page p{font-size:13px}.legal-page h2{font-size:21px}.footer-legal-links{gap:12px}}
+
+
+/* Honest, evidence-led community impact */
+.impact-section{padding:105px 9%;background:radial-gradient(circle at 90% 10%,rgba(66,232,255,.1),transparent 32%),linear-gradient(180deg,#101e17,#132b20)}
+.impact-heading{display:grid;grid-template-columns:1fr .8fr;gap:8%;align-items:end;margin:28px 0 42px}
+.impact-heading h2{font:600 clamp(44px,6vw,72px)/.98 Fredoka,sans-serif;letter-spacing:-2px;margin:0;background:linear-gradient(100deg,#ff3b75,#ffb13b,#ffe84a,#70ff69,#42e8ff,#568cff,#c46bff);-webkit-background-clip:text;background-clip:text;color:transparent}
+.impact-heading h2 em{font-style:normal}
+.impact-heading p{margin:0;color:#c0d2c4;font-size:14px;line-height:1.85}
+.impact-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.impact-grid article{min-height:230px;padding:24px;border:1px solid rgba(190,240,211,.2);border-radius:16px;background:rgba(5,18,12,.42)}
+.impact-symbol{display:grid;place-items:center;width:40px;height:40px;border:1px solid rgba(112,255,105,.5);border-radius:50%;color:#70ff69;font-size:21px}
+.impact-grid h3{margin:20px 0 9px;color:#f1faef;font:600 21px Fredoka,sans-serif}
+.impact-grid p{margin:0 0 18px;color:#b6c8bb;font-size:12px;line-height:1.75}
+.impact-status{display:inline-block;padding:7px 10px;border-radius:999px;background:rgba(66,232,255,.08);color:#8defff;font-size:9px;letter-spacing:.5px}
+@media(max-width:700px){.impact-section{padding:78px 7%}.impact-heading{grid-template-columns:1fr;gap:18px}.impact-grid{grid-template-columns:1fr}.impact-grid article{min-height:0}}
