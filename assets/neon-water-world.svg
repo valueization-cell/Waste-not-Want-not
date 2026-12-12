@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 1100" fill="none">
+<defs>
+ <linearGradient id="sky" x2="0" y2="1"><stop stop-color="#030313"/><stop offset=".58" stop-color="#07152a"/><stop offset=".76" stop-color="#06152b"/><stop offset="1" stop-color="#02030d"/></linearGradient>
+ <radialGradient id="earth"><stop stop-color="#baff32"/><stop offset=".34" stop-color="#00d9ff"/><stop offset=".7" stop-color="#0753d9"/><stop offset="1" stop-color="#07112b"/></radialGradient>
+ <linearGradient id="water"><stop stop-color="#ff22d6"/><stop offset=".22" stop-color="#05eaff"/><stop offset=".48" stop-color="#70ff19"/><stop offset=".72" stop-color="#ffb000"/><stop offset="1" stop-color="#a500ff"/></linearGradient>
+ <linearGradient id="pine" x2="0" y2="1"><stop stop-color="#eaff55"/><stop offset=".35" stop-color="#00f7ff"/><stop offset=".68" stop-color="#8d35ff"/><stop offset="1" stop-color="#ff26c9"/></linearGradient>
+ <filter id="glow" x="-60%" y="-60%" width="220%" height="220%"><feGaussianBlur stdDeviation="7" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+ <filter id="soft"><feGaussianBlur stdDeviation="18"/></filter>
+ <g id="tree" stroke-linejoin="round"><path d="M0 0 -42 72 -23 72 -59 132 -34 132 -70 196 -29 196 -84 268 -24 268 -24 324 24 324 24 268 84 268 29 196 70 196 34 132 59 132 23 72 42 72Z" fill="#06142a" stroke="url(#pine)" stroke-width="5"/><path d="M0 12V324" stroke="#e7ff48" stroke-opacity=".55" stroke-width="3"/></g>
+</defs>
+<path fill="url(#sky)" d="M0 0h1600v1100H0z"/>
+<ellipse cx="800" cy="450" rx="680" ry="390" fill="#0831a0" opacity=".22" filter="url(#soft)"/>
+<g filter="url(#glow)" opacity=".92">
+ <use href="#tree" transform="translate(80 70) scale(.88)" />
+ <use href="#tree" transform="translate(210 10) scale(1.12)" />
+ <use href="#tree" transform="translate(365 62) scale(.9)" />
+ <use href="#tree" transform="translate(520 -20) scale(1.16)" />
+ <use href="#tree" transform="translate(680 35) scale(.95)" />
+ <use href="#tree" transform="translate(850 -5) scale(1.12)" />
+ <use href="#tree" transform="translate(1010 42) scale(.94)" />
+ <use href="#tree" transform="translate(1160 -12) scale(1.14)" />
+ <use href="#tree" transform="translate(1320 42) scale(.92)" />
+ <use href="#tree" transform="translate(1480 -5) scale(1.1)" />
+</g>
+<circle cx="800" cy="420" r="292" fill="url(#earth)" stroke="#00f4ff" stroke-width="9" filter="url(#glow)"/>
+<path d="M595 274 660 238 708 258 730 306 690 337 660 385 615 370 585 326Z M815 178 867 211 910 205 941 260 907 294 850 281 826 327 784 305 770 247Z M1000 397 1055 420 1080 469 1040 505 1002 478 960 489 941 445Z" fill="#7dff32" opacity=".92"/>
+<path d="M510 405q130-105 250-40t250 0 190 30" stroke="#a9ff48" stroke-width="8" opacity=".6"/>
+<path d="M0 755q260-55 520 0t560 0 520 0v345H0Z" fill="#020714"/>
+<path d="M0 782q200-55 400 0t400 0 400 0 400 0" stroke="url(#water)" stroke-width="9" filter="url(#glow)"/>
+<g opacity=".8" filter="url(#glow)">
+ <path d="M0 830h1600M0 880h1600M0 940h1600M0 1010h1600" stroke="#00dfff" stroke-width="3" opacity=".28"/>
+ <path d="M120 800h360m160 0h440m100 0h300M40 855h250m180 0h510m190 0h370M220 910h340m120 0h560m90 0h190M70 980h450m150 0h360m190 0h280" stroke="url(#water)" stroke-width="7" stroke-linecap="round"/>
+ <path d="M210 775l-80 325M420 775l-40 325M640 775l-15 325M850 775l25 325M1080 775l50 325M1320 775l90 325" stroke="url(#water)" stroke-width="15" opacity=".18"/>
+</g>
+<g opacity=".38" filter="url(#soft)"><ellipse cx="800" cy="805" rx="620" ry="30" fill="#00eaff"/><ellipse cx="800" cy="940" rx="700" ry="22" fill="#ff20c9"/></g>
+<g fill="#fff" filter="url(#glow)"><circle cx="165" cy="220" r="4"/><circle cx="350" cy="150" r="3"/><circle cx="1260" cy="190" r="4"/><circle cx="1450" cy="300" r="3"/><circle cx="800" cy="88" r="5"/></g>
+</svg>
