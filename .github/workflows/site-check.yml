@@ -26,10 +26,10 @@ jobs:
           node --input-type=module <<'NODE'
           import { readFileSync, existsSync } from 'node:fs';
           const html = readFileSync('index.html', 'utf8');
-          const ids = new Set([...html.matchAll(/\\bid=["']([^"']+)["']/g)].map(m => m[1]));
+          const ids = new Set([...html.matchAll(/\bid=["']([^"']+)["']/g)].map(m => m[1]));
           const missingAnchors = [...html.matchAll(/href=["']#([^"']+)["']/g)]
             .map(m => m[1]).filter(id => !ids.has(id));
-          const missingAssets = [...html.matchAll(/(?:src|href)=["']\\/([^"'#?]+\\.(?:css|js|html))["']/g)]
+          const missingAssets = [...html.matchAll(/(?:src|href)=["']\/([^"'#?]+\.(?:css|js|html))["']/g)]
             .map(m => m[1]).filter(path => !existsSync(path));
           const app = readFileSync('app.js', 'utf8');
           const requiredForms = ['business-interest-form', 'community-interest-form'];
