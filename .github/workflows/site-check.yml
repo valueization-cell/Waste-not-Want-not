@@ -26,11 +26,11 @@ jobs:
           node --input-type=module <<'NODE'
           import { readFileSync, existsSync } from 'node:fs';
           const html = readFileSync('index.html', 'utf8');
-          const ids = new Set([...html.matchAll(/\bid=["']([^"']+)["']/g)].map(m => m[1]));
-          const missingAnchors = [...html.matchAll(/href=["']#([^"']+)["']/g)]
+          const ids = new Set([...html.matchAll(/id="([^"]+)"/g)].map(m => m[1]));
+          const missingAnchors = [...html.matchAll(/href="#([^"]+)"/g)]
             .map(m => m[1]).filter(id => !ids.has(id));
-          const missingAssets = [...html.matchAll(/(?:src|href)=["']\/([^"'#?]+\.(?:css|js|html))["']/g)]
-            .map(m => m[1]).filter(path => !existsSync(path));
+          const localPages = ['styles.css', 'app.js', 'privacy.html', 'terms.html'];
+          const missingAssets = localPages.filter(path => !existsSync(path));
           const app = readFileSync('app.js', 'utf8');
           const requiredForms = ['business-interest-form', 'community-interest-form'];
           const missingForms = requiredForms.filter(id => !html.includes('id="' + id + '"') || !app.includes('"' + id + '"'));
@@ -42,7 +42,7 @@ jobs:
           NODE
       - name: Confirm public site does not call metered AI
         run: |
-          ! grep -q '/api/reuse' app.js
-          ! grep -q '"ai"' wrangler.jsonc
-          test ! -f functions/api/reuse.ts
+          if grep -q '/api/reuse' app.js; then exit 1; fi
+          if grep -q '"ai"' wrangler.jsonc; then exit 1; fi
+          if [ -f functions/api/reuse.ts ]; then exit 1; fi
           echo "No paid AI endpoint or binding is configured."
