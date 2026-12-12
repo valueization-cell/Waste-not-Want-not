@@ -51,12 +51,14 @@ async function loadBusinessProfile() {
   return data;
 }
 async function loadPublicContent() {
-  const [posts, materials] = await Promise.all([
+  const [posts, materials, exchanges] = await Promise.all([
     supabase.from("community_posts").select("title,body,category,created_at")
       .eq("publication_status","published").order("created_at",{ascending:false}).limit(6),
     supabase.from("material_listings").select("title,description,material_type,quantity,unit,condition,city,region")
       .eq("publication_status","published").eq("availability_status","available")
-      .order("created_at",{ascending:false}).limit(6)
+      .order("created_at",{ascending:false}).limit(6),
+    supabase.from("exchange_listings").select("listing_type,title,description,material_type,condition,city,region")
+      .eq("publication_status","published").order("created_at",{ascending:false}).limit(6)
   ]);
   const postsNode = byId("public-posts");
   const materialsNode = byId("public-materials");
@@ -71,6 +73,13 @@ async function loadPublicContent() {
       ? '<p class="form-note">Material listings are temporarily unavailable.</p>'
       : (materials.data.length ? materials.data.map(item => `<article class="public-card"><span>${safe(item.material_type)} · ${safe(item.condition)}</span><h4>${safe(item.title)}</h4><p>${safe(item.description || "Contact the listing business for details.")}</p><small>${safe([item.quantity,item.unit].filter(Boolean).join(" "))} ${safe([item.city,item.region].filter(Boolean).join(", "))}</small></article>`).join("")
         : '<p class="form-note">No approved surplus listings yet.</p>');
+  }
+  const exchangeNode = byId("public-exchanges");
+  if (exchangeNode) {
+    exchangeNode.innerHTML = exchanges.error
+      ? '<p class="form-note">Community exchanges are temporarily unavailable.</p>'
+      : (exchanges.data.length ? exchanges.data.map(item => `<article class="public-card"><span>${item.listing_type === "offer" ? "Available to give" : "Requested"} · ${safe(item.condition)}</span><h4>${safe(item.title)}</h4><p>${safe(item.description || item.material_type)}</p><small>${safe([item.city,item.region].filter(Boolean).join(", "))}</small></article>`).join("")
+        : '<p class="form-note">No approved exchange listings yet.</p>');
   }
 }
 async function refreshAccount(user) {
@@ -205,4 +214,25 @@ supabase.auth.onAuthStateChange((_event, session) => {
 supabase.auth.getSession().then(({ data, error }) => {
   if (error) message(error.message, true);
   refreshAccount(data.session?.user || null);
+});
+
+byId("exchange-listing-form")?.addEventListener("submit", async (event) => {
+  event.preventDefault();
+  if (!currentUser) return message("Sign in before submitting an exchange listing.", true);
+  const form = event.currentTarget;
+  const values = formValues(form);
+  const button = form.querySelector('button[type="submit"]');
+  button.disabled = true;
+  try {
+    const { error } = await supabase.from("exchange_listings").insert({
+      owner_id: currentUser.id, listing_type: values.listing_type,
+      title: values.title.trim(), description: values.description.trim() || null,
+      material_type: values.material_type.trim(), condition: values.condition,
+      city: values.city.trim() || null, region: values.region.trim() || null
+    });
+    if (error) throw error;
+    form.reset();
+    message("Your give / receive listing was submitted for review.");
+  } catch (error) { message(error.message || "Exchange listing could not be saved.", true); }
+  finally { button.disabled = false; }
 });
