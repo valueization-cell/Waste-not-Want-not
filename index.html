@@ -45,6 +45,7 @@
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Fredoka:wght@500;600;700&family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="/styles.css">
   <script defer src="/app.js"></script>
+  <script type="module" src="/supabase.js"></script>
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
@@ -56,6 +57,7 @@
     <button class="menu-toggle" aria-expanded="false" aria-controls="main-nav">Menu</button>
     <nav id="main-nav" class="main-nav" aria-label="Main navigation">
       <a href="#how-it-works">How it works</a>
+      <a href="#account">Free account</a>
       <a href="#find-a-use">Find a new use</a>
       <a href="#reuse-library">Idea library</a>
       <a href="#business">For businesses</a>
@@ -110,8 +112,70 @@
       </div>
     </section>
 
+    <section class="account-section" id="account" aria-labelledby="account-title">
+      <div class="section-kicker">03 / YOUR FREE COMMUNITY ACCOUNT</div>
+      <div class="account-heading"><h2 id="account-title">Make room for<br><em>more good things.</em></h2><p>Create a free account to submit business surplus, community inspiration, or a give-and-receive listing. Consumer access stays free.</p></div>
+      <div class="account-auth" id="account-auth">
+        <form class="account-form" id="signup-form">
+          <h3>Create an account</h3>
+          <label>Email<input type="email" name="email" autocomplete="email" required></label>
+          <label>Password<input type="password" name="password" minlength="8" autocomplete="new-password" required></label>
+          <button class="button button-primary" type="submit">Create free account</button>
+        </form>
+        <form class="account-form" id="login-form">
+          <h3>Already registered?</h3>
+          <label>Email<input type="email" name="email" autocomplete="email" required></label>
+          <label>Password<input type="password" name="password" autocomplete="current-password" required></label>
+          <button class="button button-light" type="submit">Sign in</button>
+        </form>
+      </div>
+      <div class="account-status" id="account-status" role="status" aria-live="polite">Sign in or create an account to use community submissions.</div>
+      <div class="account-dashboard" id="account-dashboard" hidden>
+        <div class="account-session"><span id="account-email"></span><button class="text-link" id="signout-button" type="button">Sign out</button></div>
+        <div class="account-tools">
+          <form class="account-form" id="business-profile-form">
+            <h3>Register your business</h3>
+            <label>Company name<input name="company_name" required maxlength="180"></label>
+            <label>Business type<select name="business_type" required><option value="">Choose one</option><option value="construction">Construction</option><option value="renovation">Renovation</option><option value="manufacturing">Manufacturing</option><option value="retail">Retail</option><option value="other">Other</option></select></label>
+            <label>City<input name="city" maxlength="100"></label>
+            <label>State / region<input name="region" maxlength="100"></label>
+            <label>Website<input name="website" type="url" placeholder="https://"></label>
+            <label>About your business<textarea name="about" rows="3" maxlength="2000"></textarea></label>
+            <button class="button button-primary" type="submit">Submit business profile</button>
+            <p class="form-note">New profiles are pending review. No subscription or payment is created.</p>
+          </form>
+          <form class="account-form" id="material-listing-form">
+            <h3>List surplus materials</h3>
+            <label>Material title<input name="title" required maxlength="180"></label>
+            <label>Material type<input name="material_type" required maxlength="100" placeholder="Example: clean lumber offcuts"></label>
+            <label>Category<select name="category"><option value="lumber">Lumber</option><option value="metal">Metal</option><option value="concrete_masonry">Concrete / masonry</option><option value="fixtures">Fixtures</option><option value="doors_windows">Doors / windows</option><option value="flooring">Flooring</option><option value="packaging">Packaging</option><option value="textiles">Textiles</option><option value="electronics">Electronics</option><option value="other">Other</option></select></label>
+            <label>Quantity<input name="quantity" type="number" min="0" step="0.01"></label>
+            <label>Unit<input name="unit" maxlength="40" placeholder="pieces, pounds, pallets…"></label>
+            <label>Condition<select name="condition"><option value="unknown">Unknown</option><option value="new">New</option><option value="good">Good</option><option value="fair">Fair</option><option value="repairable">Repairable</option></select></label>
+            <label>City<input name="city" maxlength="100"></label>
+            <label>State / region<input name="region" maxlength="100"></label>
+            <label>Description<textarea name="description" rows="3" maxlength="3000"></textarea></label>
+            <button class="button button-primary" type="submit">Submit material listing</button>
+            <p class="form-note">Listings are pending review and are not public until approved.</p>
+          </form>
+          <form class="account-form" id="community-post-form">
+            <h3>Share a community idea</h3>
+            <label>Post title<input name="title" required maxlength="180"></label>
+            <label>Category<select name="category"><option value="inspiration">Inspiration</option><option value="reuse">Reuse</option><option value="repair">Repair</option><option value="upcycle">Upcycle</option><option value="donate">Donate</option><option value="recycle">Recycle</option><option value="community_need">Community need</option></select></label>
+            <label>Your idea<textarea name="body" rows="4" required maxlength="5000"></textarea></label>
+            <button class="button button-primary" type="submit">Submit community post</button>
+            <p class="form-note">Posts are pending review before they appear publicly.</p>
+          </form>
+        </div>
+      </div>
+      <div class="public-content">
+        <div><h3>Community inspiration</h3><div id="public-posts" class="public-list"><p class="form-note">Approved community posts will appear here.</p></div></div>
+        <div><h3>Available surplus materials</h3><div id="public-materials" class="public-list"><p class="form-note">Approved material listings will appear here.</p></div></div>
+      </div>
+    </section>
+
     <section class="finder-section" id="find-a-use">
-      <div class="section-kicker">03 / START WITH WHAT YOU HAVE</div>
+      <div class="section-kicker">04 / START WITH WHAT YOU HAVE</div>
       <div class="finder-heading"><h2>What item needs<br>a <em>new story?</em></h2><p>Choose a material or type an item to explore starter ideas. These are general suggestions—check local safety and recycling guidance before acting.</p></div>
       <div class="pond-search-stage" aria-label="Search for a new use with animated pond ripples">
         <div class="pond-ripple ripple-one" aria-hidden="true"></div><div class="pond-ripple ripple-two" aria-hidden="true"></div><div class="pond-ripple ripple-three" aria-hidden="true"></div>
