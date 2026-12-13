@@ -185,7 +185,7 @@
             <h3 id="operations-title">Business operations</h3>
             <p class="form-note">Route surplus to a destination, upload supporting evidence, and submit impact records for verification.</p>
             <div id="operations-status" class="form-note" role="status" aria-live="polite">Loading your business operations…</div>
-            <form id="partner-route-form">
+            <form class="account-form" id="partner-route-form">
               <h4>Route a material to a partner</h4>
               <label>Material listing<select name="material_listing_id" id="route-material-select" required><option value="">Select a listing</option></select></label>
               <label>Partner / destination name<input name="partner_name" required maxlength="180" placeholder="Reuse center, food recovery partner, recycler…"></label>
@@ -195,7 +195,7 @@
               <label>Notes<textarea name="notes" rows="2" maxlength="3000"></textarea></label>
               <button class="button button-primary" type="submit">Save partner route</button>
             </form>
-            <form id="evidence-upload-form">
+            <form class="account-form" id="evidence-upload-form">
               <h4>Upload evidence</h4>
               <label>Related material listing<select name="material_listing_id" id="evidence-material-select" required><option value="">Select a listing</option></select></label>
               <label>Evidence type<select name="evidence_type"><option value="photo">Material photo</option><option value="receipt">Receipt</option><option value="weight_ticket">Weight ticket</option><option value="acceptance_confirmation">Partner acceptance</option><option value="other">Other</option></select></label>
@@ -203,7 +203,7 @@
               <p class="form-note">Private uploads only. JPG, PNG, WebP, or PDF; maximum 10 MB.</p>
               <button class="button button-primary" type="submit">Upload evidence</button>
             </form>
-            <form id="impact-submit-form">
+            <form class="account-form" id="impact-submit-form">
               <h4>Submit an impact record</h4>
               <label>Material listing<select name="material_listing_id" id="impact-material-select" required><option value="">Select a listing</option></select></label>
               <label>Impact type<select name="event_type"><option value="material_diverted">Material diverted</option><option value="donation_made">Donation made</option><option value="meal_funded">Meal funded</option><option value="person_helped">Person helped</option><option value="tree_planted">Tree planted</option><option value="co2_avoided">CO₂ avoided</option></select></label>
