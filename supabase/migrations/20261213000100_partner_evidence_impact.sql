@@ -54,10 +54,18 @@ create index if not exists evidence_files_route_idx
 
 alter table public.evidence_files enable row level security;
 drop policy if exists "Owners manage their evidence metadata" on public.evidence_files;
-create policy "Owners manage their evidence metadata"
-  on public.evidence_files for all to authenticated
-  using ((select auth.uid()) = owner_id)
-  with check ((select auth.uid()) = owner_id);
+drop policy if exists "Owners read their evidence metadata" on public.evidence_files;
+drop policy if exists "Owners add unverified evidence metadata" on public.evidence_files;
+drop policy if exists "Owners delete their evidence metadata" on public.evidence_files;
+create policy "Owners read their evidence metadata"
+  on public.evidence_files for select to authenticated
+  using ((select auth.uid()) = owner_id);
+create policy "Owners add unverified evidence metadata"
+  on public.evidence_files for insert to authenticated
+  with check ((select auth.uid()) = owner_id and verified = false);
+create policy "Owners delete their evidence metadata"
+  on public.evidence_files for delete to authenticated
+  using ((select auth.uid()) = owner_id);
 
 alter table public.impact_events
   add column if not exists owner_id uuid references auth.users(id) on delete set null,
