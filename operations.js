@@ -13,7 +13,7 @@ async function loadAdminQueue(){
  panel.hidden=false;
  const [businesses,evidenceRows,impacts]=await Promise.all([
   sb.from("business_profiles").select("id,company_name,business_type,city,region,created_at").eq("verification_status","pending").order("created_at",{ascending:true}).limit(50),
-  sb.from("evidence_files").select("id,original_filename,evidence_type,mime_type,size_bytes,created_at").eq("verified",false).order("created_at",{ascending:true}).limit(50),
+  sb.from("evidence_files").select("id,storage_path,original_filename,evidence_type,mime_type,size_bytes,created_at").eq("verified",false).order("created_at",{ascending:true}).limit(50),
   sb.from("impact_events").select("id,event_type,amount,unit,description,recorded_at,evidence_file_id").eq("verification_status","pending").order("recorded_at",{ascending:true}).limit(50)
  ]);
  const render=(id,rows,empty,makeCard)=>{
@@ -34,6 +34,11 @@ async function loadAdminQueue(){
   ["Suspend",()=>review("business_profiles",row.id,{verification_status:"suspended"})]
  ]));
  render("admin-evidence-queue",evidenceRows.data||[],"No unverified evidence files.",row=>card(row.original_filename,row.evidence_type+" · "+Math.ceil(row.size_bytes/1024)+" KB",[
+  ["Open evidence",async()=>{
+   const file=await sb.storage.from("material-evidence").createSignedUrl(row.storage_path,120);
+   if(file.error)return status("operations-status",file.error.message,true);
+   window.open(file.data.signedUrl,"_blank","noopener,noreferrer");
+  }],
   ["Verify evidence",()=>review("evidence_files",row.id,{verified:true})]
  ]));
  render("admin-impact-queue",impacts.data||[],"No pending impact submissions.",row=>card(row.amount+" "+row.unit+" · "+row.event_type.replaceAll("_"," "),row.description||"No description. "+(row.evidence_file_id?"Evidence attached.":"No evidence attached."),[
