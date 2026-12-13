@@ -129,11 +129,17 @@
           <label>Email<input type="email" name="email" autocomplete="email" required></label>
           <label>Password<input type="password" name="password" autocomplete="current-password" required></label>
           <button class="button button-light" type="submit">Sign in</button>
+          <button class="text-link" id="reset-password-button" type="button">Forgot password?</button>
         </form>
       </div>
       <div class="account-status" id="account-status" role="status" aria-live="polite">Sign in or create an account to use community submissions.</div>
       <div class="account-dashboard" id="account-dashboard" hidden>
         <div class="account-session"><span id="account-email"></span><button class="text-link" id="signout-button" type="button">Sign out</button></div>
+        <form class="account-form" id="password-update-form" hidden>
+          <h3>Choose a new password</h3>
+          <label>New password<input type="password" name="new_password" minlength="8" autocomplete="new-password" required></label>
+          <button class="button button-primary" type="submit">Update password</button>
+        </form>
         <div class="account-tools">
           <form class="account-form" id="business-profile-form">
             <h3>Register your business</h3>
