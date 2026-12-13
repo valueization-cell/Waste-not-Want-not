@@ -103,3 +103,7 @@ For production registration and password recovery, configure the Supabase Auth S
 ### Cloudflare Pages release gate
 
 The GitHub Actions deployment workflow requires repository secrets `CF_API_TOKEN` and `CLOUDFLARE_ACCOUNT_ID`. The latest checked deployment workflow reported success while skipping the actual deploy steps because those secrets were absent. Confirm a successful publish to the Pages project, then associate `valueization.com` and `www.valueization.com` as custom domains using the exact DNS targets Cloudflare provides.
+
+### Administrator review role
+
+The business-registration and impact/evidence review queue is visible only when the signed-in user's protected `auth.users.app_metadata.role` claim is set to `admin`. Do not use user-editable metadata for this role. After the founder account is created and email-confirmed, assign the role to that user from the Supabase Auth user administration interface. The database trigger prevents ordinary users from self-approving their business profiles; administrators can approve/suspend registrations and verify/reject evidence-backed impact submissions.
