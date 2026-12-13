@@ -70,3 +70,36 @@ This repository is a website foundation. It does not contain or replace the prio
 ## Local preview
 
 Open `index.html` in a browser. No package install or build step is required.
+
+## Business operations added in the December 13 development branch
+
+The feature branch adds:
+- owner-scoped partner routing records for each material listing;
+- a private `material-evidence` Storage bucket for photos, receipts, weight tickets, and acceptance confirmations (10 MB maximum; JPG, PNG, WebP, PDF);
+- evidence metadata and owner-submitted impact records, with public totals limited to independently verified events;
+- business subscription checkout UI and Stripe Checkout / webhook Edge Functions;
+- account confirmation redirects and password recovery.
+
+The additive migration is `supabase/migrations/20261213000100_partner_evidence_impact.sql`. It adds tables/columns and a private bucket; it does not delete or overwrite existing records.
+
+### Stripe configuration (test mode first)
+
+Do not configure live-mode prices or collect live payments until checkout and webhook tests pass. Configure these Edge Function secrets in Supabase Dashboard > Edge Functions > Secrets:
+
+- `STRIPE_SECRET_KEY` (test-mode secret key)
+- `STRIPE_WEBHOOK_SECRET` (test-mode webhook signing secret)
+- `STRIPE_PRICE_ID_BUSINESS_PRO` (test-mode recurring $49 USD/month price)
+- `STRIPE_PRICE_ID_BUSINESS_PLUS` (test-mode recurring $149 USD/month price)
+- `APP_URL` (`https://valueization.com` after the custom domain is live)
+
+Deploy `create-checkout-session` with JWT verification enabled. Configure Stripe to send subscription checkout and subscription lifecycle events to the deployed `stripe-webhook` function URL; webhook JWT verification must remain disabled because Stripe authenticates the event using its signature.
+
+Never commit Stripe keys or webhook secrets. The webhook uses the Supabase server-side service-role key available to Edge Functions; never expose that key in browser code.
+
+### Auth email setup
+
+For production registration and password recovery, configure the Supabase Auth Site URL and redirect allowlist for `https://valueization.com/**` and `https://www.valueization.com/**`. Configure a reliable SMTP sender before opening registration to the public. The Supabase default SMTP service is rate-limited and is not a production bulk-email service.
+
+### Cloudflare Pages release gate
+
+The GitHub Actions deployment workflow requires repository secrets `CF_API_TOKEN` and `CLOUDFLARE_ACCOUNT_ID`. The latest checked deployment workflow reported success while skipping the actual deploy steps because those secrets were absent. Confirm a successful publish to the Pages project, then associate `valueization.com` and `www.valueization.com` as custom domains using the exact DNS targets Cloudflare provides.
