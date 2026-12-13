@@ -27,7 +27,13 @@ drop policy if exists "Owners manage their partner routes" on public.partner_rou
 create policy "Owners manage their partner routes"
   on public.partner_routes for all to authenticated
   using ((select auth.uid()) = owner_id)
-  with check ((select auth.uid()) = owner_id);
+  with check (
+    (select auth.uid()) = owner_id
+    and (material_listing_id is null or exists (
+      select 1 from public.material_listings m
+      where m.id = material_listing_id and m.owner_id = (select auth.uid())
+    ))
+  );
 
 create table if not exists public.evidence_files (
   id uuid primary key default gen_random_uuid(),
@@ -62,7 +68,17 @@ create policy "Owners read their evidence metadata"
   using ((select auth.uid()) = owner_id);
 create policy "Owners add unverified evidence metadata"
   on public.evidence_files for insert to authenticated
-  with check ((select auth.uid()) = owner_id and verified = false);
+  with check (
+    (select auth.uid()) = owner_id and verified = false
+    and (material_listing_id is null or exists (
+      select 1 from public.material_listings m
+      where m.id = material_listing_id and m.owner_id = (select auth.uid())
+    ))
+    and (partner_route_id is null or exists (
+      select 1 from public.partner_routes r
+      where r.id = partner_route_id and r.owner_id = (select auth.uid())
+    ))
+  );
 create policy "Owners delete their evidence metadata"
   on public.evidence_files for delete to authenticated
   using ((select auth.uid()) = owner_id);
@@ -92,6 +108,18 @@ create policy "Owners can submit unverified impact records"
     (select auth.uid()) = owner_id
     and verified = false
     and verification_status = 'pending'
+    and (material_listing_id is null or exists (
+      select 1 from public.material_listings m
+      where m.id = material_listing_id and m.owner_id = (select auth.uid())
+    ))
+    and (partner_route_id is null or exists (
+      select 1 from public.partner_routes r
+      where r.id = partner_route_id and r.owner_id = (select auth.uid())
+    ))
+    and (evidence_file_id is null or exists (
+      select 1 from public.evidence_files e
+      where e.id = evidence_file_id and e.owner_id = (select auth.uid())
+    ))
   );
 
 -- Private evidence bucket. Object paths must begin with the authenticated user's UUID.
