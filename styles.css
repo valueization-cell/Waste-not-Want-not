@@ -377,3 +377,16 @@ body{
   .main-nav{background:rgba(3,9,24,.96)}
   .hero{background:linear-gradient(180deg,rgba(2,5,18,.28),rgba(2,5,18,.46))}
 }
+
+
+/* Business operations workspace */
+.operations-panel,.billing-panel{margin-top:18px}
+.operations-panel>form{margin-top:16px}
+.operations-panel h4,.billing-panel h4{margin:4px 0;color:#eaf9ec;font:600 17px Fredoka,sans-serif}
+.operations-lists{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-top:22px}
+.operations-lists>div{min-width:0}
+.operations-lists .public-list{display:grid;gap:10px;margin-top:10px}
+.billing-actions{display:flex;flex-wrap:wrap;gap:12px;margin:12px 0}
+#operations-status[data-state="error"],#billing-status[data-state="error"]{color:#ffb5b5}
+#operations-status[data-state="success"]{color:#a8ffc0}
+@media(max-width:700px){.operations-lists{grid-template-columns:1fr}.billing-actions{flex-direction:column}.billing-actions .button{width:100%}}
