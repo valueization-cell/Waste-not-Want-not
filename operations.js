@@ -3,6 +3,7 @@ const sb=createClient("https://zszviwyrzeqbhgtsvzpt.supabase.co","sb_publishable
 const $=id=>document.getElementById(id);
 const status=(id,msg,bad=false)=>{const n=$(id);if(n){n.textContent=msg;n.dataset.state=bad?"error":"success";}};
 const vals=f=>Object.fromEntries(new FormData(f).entries());
+const esc=v=>String(v??"").replace(/[&<>"']/g,ch=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[ch]));
 let user=null, files=[];
 function fill(id,rows,placeholder){const s=$(id);if(!s)return;const prev=s.value;s.replaceChildren(new Option(placeholder,""));rows.forEach(x=>s.add(new Option(x.title+" · "+x.material_type,x.id)));if(rows.some(x=>x.id===prev))s.value=prev;}
 async function load(){
@@ -18,10 +19,21 @@ async function load(){
  const materials=m.data||[];fill("route-material-select",materials,"Select a material");fill("evidence-material-select",materials,"Select a material");fill("impact-material-select",materials,"Select a material");
  files=e.data||[];
  const es=$("impact-evidence-select");if(es){es.replaceChildren(new Option("No evidence attached",""));files.forEach(x=>es.add(new Option(x.original_filename,x.id)));}
- $("my-partner-routes").innerHTML=r.error?"Routes unavailable":(r.data.length?r.data.map(x=>`<article class="public-card"><span>${x.partner_type} · ${x.route_status}</span><h4>${x.partner_name}</h4><p>${x.notes||""}</p></article>`).join(""):"No routes submitted.");
- const en=$("my-evidence-files");en.replaceChildren();
+ $("my-partner-routes").innerHTML=r.error?"Routes unavailable":(r.data.length?r.data.map(x=>`<article class="public-card"><span>${esc(x.partner_type)} · ${esc(x.route_status)}</span><h4>${esc(x.partner_name)}</h4><p>${esc(x.notes||"")}</p><div class="route-status-edit"><select aria-label="Update route status" data-route-status><option value="proposed" ${x.route_status==="proposed"?"selected":""}>Proposed</option><option value="accepted" ${x.route_status==="accepted"?"selected":""}>Accepted</option><option value="declined" ${x.route_status==="declined"?"selected":""}>Declined</option><option value="completed" ${x.route_status==="completed"?"selected":""}>Completed</option><option value="cancelled" ${x.route_status==="cancelled"?"selected":""}>Cancelled</option></select><button type="button" class="text-link" data-save-route="${esc(x.id)}">Save status</button></div></article>`).join(""):"No routes submitted.");
+ routesNode.querySelectorAll("[data-save-route]").forEach(btn=>btn.addEventListener("click",async()=>{
+  const id=btn.dataset.saveRoute, select=btn.parentElement.querySelector("[data-route-status]");
+  btn.disabled=true;
+  try{
+    const result=await sb.from("partner_routes").update({route_status:select.value,updated_at:new Date().toISOString()}).eq("id",id).eq("owner_id",user.id);
+    if(result.error)throw result.error;
+    status("operations-status","Partner route status updated.");
+    await load();
+  }catch(error){status("operations-status",error.message||"Route status could not be updated.",true);}
+  finally{btn.disabled=false;}
+}));
+const en=$("my-evidence-files");en.replaceChildren();
  if(e.error)en.textContent="Evidence unavailable.";else if(!files.length)en.textContent="No evidence uploaded.";else files.forEach(x=>{const a=document.createElement("article");a.className="public-card";const h=document.createElement("h4");h.textContent=x.original_filename;const p=document.createElement("p");p.textContent=x.evidence_type+" · "+Math.ceil(x.size_bytes/1024)+" KB";const btn=document.createElement("button");btn.type="button";btn.className="text-link";btn.textContent="Open private file";btn.addEventListener("click",async()=>{const z=await sb.storage.from("material-evidence").createSignedUrl(x.storage_path,120);if(z.error)return status("operations-status",z.error.message,true);window.open(z.data.signedUrl,"_blank","noopener,noreferrer");});a.append(h,p,btn);en.append(a);});
- $("my-impact-records").innerHTML=i.error?"Impact records unavailable":(i.data.length?i.data.map(x=>`<article class="public-card"><span>${x.verification_status}</span><h4>${x.amount} ${x.unit} · ${x.event_type.replaceAll("_"," ")}</h4><p>${x.description||""}</p></article>`).join(""):"No impact records submitted.");
+ $("my-impact-records").innerHTML=i.error?"Impact records unavailable":(i.data.length?i.data.map(x=>`<article class="public-card"><span>${esc(x.verification_status)}</span><h4>${esc(x.amount)} ${esc(x.unit)} · ${esc(x.event_type.replaceAll("_"," "))}</h4><p>${esc(x.description||"")}</p></article>`).join(""):"No impact records submitted.");
  $("billing-status").textContent=b.error?"Subscription status unavailable":(b.data?"Current plan: "+b.data.plan_key+" · "+b.data.status:"No active business subscription.");
 }
 $("partner-route-form")?.addEventListener("submit",async ev=>{ev.preventDefault();if(!user)return;const f=ev.currentTarget,v=vals(f),btn=f.querySelector("button");btn.disabled=true;try{const z=await sb.from("partner_routes").insert({owner_id:user.id,material_listing_id:v.material_listing_id,partner_name:v.partner_name.trim(),partner_type:v.partner_type,partner_website:v.partner_website||null,destination_city:v.destination_city||null,notes:v.notes||null});if(z.error)throw z.error;f.reset();await load();status("operations-status","Partner route saved.");}catch(e){status("operations-status",e.message,true);}finally{btn.disabled=false;}});
