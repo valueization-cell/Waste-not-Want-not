@@ -107,3 +107,7 @@ The GitHub Actions deployment workflow requires repository secrets `CF_API_TOKEN
 ### Administrator review role
 
 The business-registration and impact/evidence review queue is visible only when the signed-in user's protected `auth.users.app_metadata.role` claim is set to `admin`. Do not use user-editable metadata for this role. After the founder account is created and email-confirmed, assign the role to that user from the Supabase Auth user administration interface. The database trigger prevents ordinary users from self-approving their business profiles; administrators can approve/suspend registrations and verify/reject evidence-backed impact submissions.
+
+### Cloudflare GitHub App integration status
+
+The Cloudflare Workers and Pages GitHub App is connected to this repository. It successfully built the December 13 feature-branch preview at `https://feature-live-operations-2026.waste-not-want-not.pages.dev`. The Cloudflare GitHub App automatically publishes the production branch when the pull request is merged. The separate GitHub Actions Wrangler workflow is an optional deployment route and will skip if its Cloudflare secrets are absent; its skipped job is not the same as the Cloudflare GitHub App deployment.
