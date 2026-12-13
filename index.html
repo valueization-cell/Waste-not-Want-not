@@ -237,6 +237,13 @@
             </div>
             <p class="form-note">Checkout opens a secure Stripe-hosted page. A subscription is not active until Stripe confirms payment.</p>
           </section>
+          <section class="account-form admin-review-panel" id="admin-review-panel" hidden aria-labelledby="admin-review-title">
+            <h3 id="admin-review-title">Administrator review queue</h3>
+            <p class="form-note">Only accounts with the protected Supabase app_metadata role of admin can see and use this review queue.</p>
+            <div><h4>Business registrations</h4><div id="admin-business-queue" class="public-list"></div></div>
+            <div><h4>Evidence files</h4><div id="admin-evidence-queue" class="public-list"></div></div>
+            <div><h4>Impact submissions</h4><div id="admin-impact-queue" class="public-list"></div></div>
+          </section>
       </div>
       <div class="public-content">
         <div><h3>Community inspiration</h3><div id="public-posts" class="public-list"><p class="form-note">Approved community posts will appear here.</p></div></div>
