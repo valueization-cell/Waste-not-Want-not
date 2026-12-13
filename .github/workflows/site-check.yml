@@ -23,6 +23,7 @@ jobs:
         run: |
           node --check app.js
           node --check supabase.js
+          node --check operations.js
       - name: Check pages, anchors, and local assets
         run: |
           node --input-type=module <<'NODE'
@@ -31,14 +32,15 @@ jobs:
           const ids = new Set([...html.matchAll(/id="([^"]+)"/g)].map(m => m[1]));
           const missingAnchors = [...html.matchAll(/href="#([^"]+)"/g)]
             .map(m => m[1]).filter(id => !ids.has(id));
-          const localPages = ['styles.css', 'app.js', 'supabase.js', 'privacy.html', 'terms.html', 'assets/neon-water-world.svg'];
+          const localPages = ['styles.css', 'app.js', 'supabase.js', 'operations.js', 'privacy.html', 'terms.html', 'assets/neon-water-world.svg'];
           const missingAssets = localPages.filter(path => !existsSync(path));
           const css = readFileSync('styles.css', 'utf8');
           const app = readFileSync('app.js', 'utf8');
           const backend = readFileSync('supabase.js', 'utf8');
-          const requiredForms = ['business-interest-form', 'community-interest-form', 'signup-form', 'login-form', 'business-profile-form', 'material-listing-form', 'community-post-form', 'exchange-listing-form'];
+          const operations = readFileSync('operations.js', 'utf8');
+          const requiredForms = ['business-interest-form', 'community-interest-form', 'signup-form', 'login-form', 'business-profile-form', 'material-listing-form', 'community-post-form', 'exchange-listing-form', 'partner-route-form', 'evidence-upload-form', 'impact-submit-form'];
           const missingVisuals = !css.includes('/assets/neon-water-world.svg') || !html.includes('/assets/neon-water-world.svg?v=2');
-          const missingForms = requiredForms.filter(id => !html.includes('id="' + id + '"') || !(app.includes('"' + id + '"') || backend.includes('"' + id + '"')));
+          const missingForms = requiredForms.filter(id => !html.includes('id="' + id + '"') || !(app.includes('"' + id + '"') || backend.includes('"' + id + '"') || operations.includes('"' + id + '"')));
           if (missingAnchors.length || missingAssets.length || missingForms.length || missingVisuals) {
             console.error({ missingAnchors, missingAssets, missingForms, missingVisuals });
             process.exit(1);
