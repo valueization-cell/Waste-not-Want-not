@@ -70,3 +70,8 @@ This repository is a website foundation. It does not contain or replace the prio
 ## Local preview
 
 Open `index.html` in a browser. No package install or build step is required.
+
+
+## Project wiki
+
+The project documentation is organized as a browsable [Wiki home](wiki/Home.md), with pages covering the mission, platform, community, business workflows, impact verification, deployment, safety, roadmap, and contributions.
