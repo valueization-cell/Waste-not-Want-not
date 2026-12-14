@@ -67,6 +67,25 @@
 @media(max-width:650px){.library-section{padding:78px 7%}.library-heading{align-items:flex-start}.library-count{width:88px;height:88px;flex-basis:88px}.library-count strong{font-size:30px}.library-count span{font-size:6px}.library-grid{grid-template-columns:1fr}.library-photo{height:215px}.library-filters{gap:6px}.library-filter{padding:8px 11px}}
 @media(prefers-reduced-motion:reduce){.library-card,.library-photo img{transition:none!important}}
 
+/* Value spotlight: profitable recovery without guaranteed-income claims */
+.value-section{position:relative;padding:110px 9%;background:linear-gradient(145deg,rgba(3,10,27,.82),rgba(4,18,28,.76));overflow:hidden}
+.value-section:before{content:"";position:absolute;width:420px;height:420px;right:-180px;top:-180px;border:1px solid rgba(66,232,255,.18);border-radius:50%;box-shadow:0 0 0 32px rgba(66,232,255,.025),0 0 0 64px rgba(196,107,255,.025)}
+.value-heading{position:relative;display:grid;grid-template-columns:1.25fr .75fr;gap:8%;align-items:end;margin:28px 0 42px}
+.value-heading h2{font:600 clamp(46px,6vw,76px)/.98 Fredoka,sans-serif;letter-spacing:-2px;margin:0;background:linear-gradient(100deg,#ff3b75,#ffb13b,#ffe84a,#70ff69,#42e8ff,#568cff,#c46bff);-webkit-background-clip:text;background-clip:text;color:transparent}
+.value-heading h2 em{font-style:normal}
+.value-heading p{margin:0 0 4px;color:#b4c7ba;font-size:13px;line-height:1.8}
+.value-grid{position:relative;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
+.value-card{min-height:280px;display:flex;flex-direction:column;padding:22px;border:1px solid rgba(190,240,211,.18);border-radius:16px;background:rgba(8,24,22,.74);box-shadow:0 14px 38px rgba(0,0,0,.16)}
+.value-card:hover{border-color:rgba(112,255,105,.48);transform:translateY(-4px);transition:transform .22s ease,border-color .22s ease}
+.value-number{color:#81f6b4;font-size:9px;letter-spacing:1.2px}
+.value-icon{display:grid;place-items:center;width:52px;height:52px;margin:24px 0 18px;border:1px solid rgba(66,232,255,.48);border-radius:50%;color:#70ffbd;font:600 16px Fredoka,sans-serif;box-shadow:0 0 18px rgba(66,232,255,.11)}
+.value-card h3{font:600 21px/1.1 Fredoka,sans-serif;margin:0 0 11px;color:#f1faef}
+.value-card p{margin:0 0 18px;color:#b6c8bc;font-size:12px;line-height:1.75}
+.value-card strong{margin-top:auto;padding-top:12px;border-top:1px solid rgba(190,240,211,.12);color:#d7efdc;font-size:9px;line-height:1.5;letter-spacing:.3px}
+.value-note{position:relative;margin:24px 0 0;padding:15px 18px;border-left:2px solid #ffbf66;background:rgba(255,191,102,.06);color:#d2c7ad;font-size:10px;line-height:1.7}
+@media(max-width:950px){.value-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:650px){.value-section{padding:78px 7%}.value-heading{grid-template-columns:1fr;gap:18px}.value-grid{grid-template-columns:1fr}.value-card{min-height:0}.value-icon{margin:18px 0}}
+
 /* Clear numbered instructions inside each reuse project. */
 .library-step-guide{margin-top:12px}.library-step-guide h4{margin:0 0 8px;color:#e7f6e8;font:600 13px Fredoka,sans-serif;letter-spacing:.2px}.library-step-guide ol{margin:0;padding-left:22px;display:grid;gap:8px}.library-step-guide li{padding-left:4px;color:#c2d6c8;font-size:11px;line-height:1.7}.library-step-guide li::marker{color:#80ffb8;font-weight:800}.library-details summary{padding:8px 0}.library-details[open] summary{margin-bottom:4px}
 
