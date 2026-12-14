@@ -377,3 +377,52 @@ body{
   .main-nav{background:rgba(3,9,24,.96)}
   .hero{background:linear-gradient(180deg,rgba(2,5,18,.28),rgba(2,5,18,.46))}
 }
+
+
+/* Valuization homepage wordmark and upcycled-product search backdrop */
+.valueization-wordmark{
+  position:relative;
+  z-index:20;
+  width:100%;
+  padding:clamp(15px,2.8vw,26px) 16px 10px;
+  text-align:center;
+  font-family:"Fredoka",system-ui,sans-serif;
+  font-size:clamp(30px,6.6vw,68px);
+  font-weight:700;
+  line-height:1.05;
+  letter-spacing:.015em;
+  color:transparent;
+  background:linear-gradient(90deg,#ff3b75 0%,#ffb13b 16%,#ffe84a 31%,#70ff69 47%,#42e8ff 63%,#568cff 79%,#c46bff 100%);
+  -webkit-background-clip:text;
+  background-clip:text;
+  -webkit-text-stroke:1px rgba(255,255,255,.32);
+  filter:drop-shadow(0 0 4px rgba(255,255,255,.45)) drop-shadow(0 0 12px rgba(66,232,255,.62)) drop-shadow(0 0 22px rgba(196,107,255,.38));
+  text-shadow:0 0 18px rgba(66,232,255,.24);
+}
+.pond-search-stage{
+  position:relative;
+  isolation:isolate;
+  overflow:hidden;
+  background:
+    linear-gradient(180deg,rgba(2,8,22,.48),rgba(2,8,22,.68)),
+    url('/assets/upcycle-product-collage.png') center 48%/cover no-repeat,
+    linear-gradient(135deg,#102b27,#153b50 52%,#271b3d);
+  border:1px solid rgba(66,232,255,.48);
+  box-shadow:0 0 0 1px rgba(196,107,255,.16),0 18px 48px rgba(0,0,0,.32),0 0 34px rgba(66,232,255,.16);
+}
+.pond-search-stage .finder{
+  background:rgba(3,17,31,.88);
+  border:1px solid rgba(255,255,255,.56);
+  box-shadow:0 0 0 4px rgba(255,255,255,.08),0 0 28px rgba(66,232,255,.28);
+}
+.pond-search-stage .pond-hint{
+  display:inline-flex;
+  padding:8px 13px;
+  border-radius:999px;
+  background:rgba(3,12,28,.72);
+  backdrop-filter:blur(8px);
+}
+@media(max-width:650px){
+  .valueization-wordmark{padding:17px 10px 8px;font-size:clamp(29px,8vw,44px)}
+  .pond-search-stage{background-position:center;background-size:cover}
+}
