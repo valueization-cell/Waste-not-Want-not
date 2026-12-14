@@ -119,7 +119,10 @@ byId("signup-form")?.addEventListener("submit", async (event) => {
   const button = form.querySelector('button[type="submit"]');
   button.disabled = true;
   try {
-    const { data, error } = await supabase.auth.signUp({ email, password });
+    const { data, error } = await supabase.auth.signUp({
+      email, password,
+      options: { emailRedirectTo: `${window.location.origin}/?auth=confirmed#account` }
+    });
     if (error) throw error;
     if (data.session && data.user) {
       await refreshAccount(data.user);
@@ -144,6 +147,34 @@ byId("login-form")?.addEventListener("submit", async (event) => {
     message("You are signed in.");
     form.reset();
   } catch (error) { message(error.message || "Sign-in failed.", true); }
+  finally { button.disabled = false; }
+});
+byId("reset-password-button")?.addEventListener("click", async () => {
+  const email = byId("login-form")?.elements.email?.value?.trim();
+  if (!email) return message("Enter your email address in the sign-in form first.", true);
+  try {
+    const { error } = await supabase.auth.resetPasswordForEmail(email, {
+      redirectTo: `${window.location.origin}/?auth=recovery#account`
+    });
+    if (error) throw error;
+    message("If an account exists for that address, a password reset link has been sent.");
+  } catch (error) { message(error.message || "Password reset could not be started.", true); }
+});
+byId("password-update-form")?.addEventListener("submit", async (event) => {
+  event.preventDefault();
+  const form = event.currentTarget;
+  const password = new FormData(form).get("new_password");
+  if (typeof password !== "string" || password.length < 8)
+    return message("Use a password with at least 8 characters.", true);
+  const button = form.querySelector('button[type="submit"]');
+  button.disabled = true;
+  try {
+    const { error } = await supabase.auth.updateUser({ password });
+    if (error) throw error;
+    form.reset();
+    form.hidden = true;
+    message("Your password has been updated.");
+  } catch (error) { message(error.message || "Password could not be updated.", true); }
   finally { button.disabled = false; }
 });
 byId("signout-button")?.addEventListener("click", async () => {
@@ -227,7 +258,9 @@ byId("community-post-form")?.addEventListener("submit", async (event) => {
   finally { button.disabled = false; }
 });
 
-supabase.auth.onAuthStateChange((_event, session) => {
+supabase.auth.onAuthStateChange((event, session) => {
+  if (event === "PASSWORD_RECOVERY" && byId("password-update-form"))
+    byId("password-update-form").hidden = false;
   showSession(session?.user || null);
   if (session?.user) setTimeout(() => refreshAccount(session.user), 0);
   else loadPublicContent();

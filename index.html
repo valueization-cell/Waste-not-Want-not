@@ -47,6 +47,7 @@
   <link rel="stylesheet" href="/styles.css?v=neon-water-2">
   <script defer src="/app.js"></script>
   <script type="module" src="/supabase.js"></script>
+  <script type="module" src="/operations.js"></script>
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
@@ -128,11 +129,17 @@
           <label>Email<input type="email" name="email" autocomplete="email" required></label>
           <label>Password<input type="password" name="password" autocomplete="current-password" required></label>
           <button class="button button-light" type="submit">Sign in</button>
+          <button class="text-link" id="reset-password-button" type="button">Forgot password?</button>
         </form>
       </div>
       <div class="account-status" id="account-status" role="status" aria-live="polite">Sign in or create an account to use community submissions.</div>
       <div class="account-dashboard" id="account-dashboard" hidden>
         <div class="account-session"><span id="account-email"></span><button class="text-link" id="signout-button" type="button">Sign out</button></div>
+        <form class="account-form" id="password-update-form" hidden>
+          <h3>Choose a new password</h3>
+          <label>New password<input type="password" name="new_password" minlength="8" autocomplete="new-password" required></label>
+          <button class="button button-primary" type="submit">Update password</button>
+        </form>
         <div class="account-tools">
           <form class="account-form" id="business-profile-form">
             <h3>Register your business</h3>
@@ -180,6 +187,63 @@
             <p class="form-note">Posts are pending review before they appear publicly.</p>
           </form>
         </div>
+          <section class="account-form operations-panel" aria-labelledby="operations-title">
+            <h3 id="operations-title">Business operations</h3>
+            <p class="form-note">Route surplus to a destination, upload supporting evidence, and submit impact records for verification.</p>
+            <div id="operations-status" class="form-note" role="status" aria-live="polite">Loading your business operations…</div>
+            <form class="account-form" id="partner-route-form">
+              <h4>Route a material to a partner</h4>
+              <label>Material listing<select name="material_listing_id" id="route-material-select" required><option value="">Select a listing</option></select></label>
+              <label>Partner / destination name<input name="partner_name" required maxlength="180" placeholder="Reuse center, food recovery partner, recycler…"></label>
+              <label>Partner type<select name="partner_type"><option value="reuse">Reuse</option><option value="food_recovery">Food recovery</option><option value="donation">Donation</option><option value="recycling">Recycling</option><option value="other">Other</option></select></label>
+              <label>Website<input name="partner_website" type="url" placeholder="https://"></label>
+              <label>Destination city<input name="destination_city" maxlength="100"></label>
+              <label>Notes<textarea name="notes" rows="2" maxlength="3000"></textarea></label>
+              <button class="button button-primary" type="submit">Save partner route</button>
+            </form>
+            <form class="account-form" id="evidence-upload-form">
+              <h4>Upload evidence</h4>
+              <label>Related material listing<select name="material_listing_id" id="evidence-material-select" required><option value="">Select a listing</option></select></label>
+              <label>Evidence type<select name="evidence_type"><option value="photo">Material photo</option><option value="receipt">Receipt</option><option value="weight_ticket">Weight ticket</option><option value="acceptance_confirmation">Partner acceptance</option><option value="other">Other</option></select></label>
+              <label>Photo, receipt, or PDF<input name="evidence_file" type="file" accept="image/jpeg,image/png,image/webp,application/pdf" required></label>
+              <p class="form-note">Private uploads only. JPG, PNG, WebP, or PDF; maximum 10 MB.</p>
+              <button class="button button-primary" type="submit">Upload evidence</button>
+            </form>
+            <form class="account-form" id="impact-submit-form">
+              <h4>Submit an impact record</h4>
+              <label>Material listing<select name="material_listing_id" id="impact-material-select" required><option value="">Select a listing</option></select></label>
+              <label>Impact type<select name="event_type"><option value="material_diverted">Material diverted</option><option value="donation_made">Donation made</option><option value="meal_funded">Meal funded</option><option value="person_helped">Person helped</option><option value="tree_planted">Tree planted</option><option value="co2_avoided">CO₂ avoided</option></select></label>
+              <label>Quantity<input name="amount" type="number" min="0" step="0.01" required></label>
+              <label>Unit<input name="unit" maxlength="40" required placeholder="lb, items, meals, people…"></label>
+              <label>Description<textarea name="description" rows="2" maxlength="1000"></textarea></label>
+              <label>Supporting evidence<select name="evidence_file_id" id="impact-evidence-select"><option value="">No evidence attached</option></select></label>
+              <button class="button button-primary" type="submit">Submit for verification</button>
+              <p class="form-note">Submitted totals remain private until reviewed and verified. Public impact totals only include verified records.</p>
+            </form>
+            <div class="operations-lists">
+              <div><h4>Your partner routes</h4><div id="my-partner-routes" class="public-list"></div></div>
+              <div><h4>Your evidence files</h4><div id="my-evidence-files" class="public-list"></div></div>
+              <div><h4>Your impact submissions</h4><div id="my-impact-records" class="public-list"></div></div>
+            </div>
+          </section>
+          <section class="account-form billing-panel" aria-labelledby="billing-title">
+            <h3 id="billing-title">Business subscriptions</h3>
+            <p class="form-note">Consumer accounts remain free. Business plans are separate.</p>
+            <div id="billing-status" class="form-note" role="status" aria-live="polite">Checking subscription status…</div>
+            <div class="billing-actions">
+              <button class="button button-light" id="manage-billing-button" type="button">Manage existing subscription</button>
+              <button class="button button-primary" type="button" data-checkout-plan="business_pro">Business Pro · $49/month</button>
+              <button class="button button-light" type="button" data-checkout-plan="business_plus">Business Plus · $149/month</button>
+            </div>
+            <p class="form-note">Checkout opens a secure Stripe-hosted page. A subscription is not active until Stripe confirms payment.</p>
+          </section>
+          <section class="account-form admin-review-panel" id="admin-review-panel" hidden aria-labelledby="admin-review-title">
+            <h3 id="admin-review-title">Administrator review queue</h3>
+            <p class="form-note">Only accounts with the protected Supabase app_metadata role of admin can see and use this review queue.</p>
+            <div><h4>Business registrations</h4><div id="admin-business-queue" class="public-list"></div></div>
+            <div><h4>Evidence files</h4><div id="admin-evidence-queue" class="public-list"></div></div>
+            <div><h4>Impact submissions</h4><div id="admin-impact-queue" class="public-list"></div></div>
+          </section>
       </div>
       <div class="public-content">
         <div><h3>Community inspiration</h3><div id="public-posts" class="public-list"><p class="form-note">Approved community posts will appear here.</p></div></div>
