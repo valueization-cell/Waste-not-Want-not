@@ -19,14 +19,12 @@ Connect the repository in Cloudflare Dashboard > Workers & Pages > Create applic
 
 ### Automated Cloudflare Pages deployment
 
-The repository now includes `.github/workflows/cloudflare-pages-deploy.yml`. After the two GitHub Actions repository secrets below are configured, each push to `main` runs Wrangler to create the Pages project if needed and deploy the repository root. The workflow deliberately skips publishing when either secret is absent.
-
-Required GitHub repository secrets (Settings > Secrets and variables > Actions):
+The repository includes `.github/workflows/cloudflare-pages-deploy.yml`. It requires both GitHub Actions repository secrets:
 
 - `CF_API_TOKEN`: a Cloudflare API token with Account > Cloudflare Pages > Edit permission (and Account > Account Settings > Read if prompted by the token template).
 - `CLOUDFLARE_ACCOUNT_ID`: the Cloudflare account ID for the account that contains the `valueization.com` zone.
 
-Create the token in Cloudflare > My Profile > API Tokens. Do not put the token in source files, commit it, or send it in chat. After both secrets are saved, use GitHub Actions > Deploy Cloudflare Pages > Run workflow, or push a new commit to `main`. The first successful deploy should produce `https://waste-not-want-not.pages.dev`.
+Create the token in Cloudflare > My Profile > API Tokens. Do not put the token in source files, commit it, or send it in chat. If either secret is missing, deployment now fails clearly instead of reporting a misleading green success while skipping the deploy. After both secrets are saved, use GitHub Actions > Deploy Cloudflare Pages > Run workflow, or push a new commit to `main`. The first successful deploy should produce `https://waste-not-want-not.pages.dev`.
 
 Then add `valueization.com` and `www.valueization.com` under the Pages project > Custom domains. Cloudflare must associate the hostnames with this Pages project; do not point DNS at an invented CNAME. Preserve mail-related DNS records. Check the exact DNS records Cloudflare presents before replacing the old Wix website records.
 
@@ -42,7 +40,6 @@ Cloudflare's documented custom-domain flow is required: adding a DNS CNAME by it
 
 A successful GitHub Actions static validation does not mean a Cloudflare production deployment exists. The Cloudflare Pages GitHub authorization, initial Pages project creation, first deployment, custom-domain association, DNS propagation, and HTTPS issuance must each be confirmed in the Cloudflare dashboard before the site is described as live.
 
-
 ## Current visual theme
 
 The public site's neon landscape is stored in `assets/neon-water-world.svg` and loaded as a shared fixed background. The forest, luminous Earth colors, and rainbow water reflections remain visible through translucent content sections on desktop and mobile. The existing living-pond finder, navigation, content, and Supabase-connected forms are retained. The home page preloads the background and versions the CSS/background URLs to reduce stale-cache display.
@@ -53,15 +50,31 @@ The public site's neon landscape is stored in `assets/neon-water-world.svg` and 
 - Material finder powered by a local, browser-side starter suggestion library. It makes no paid AI/API requests and requires no account.
 - Photo-led reuse library with search, category filters, step-by-step project guidance, and safety notes.
 - Business interest and community contact links open an email draft to the published support address.
-- No consumer membership fees and no live payment collection.
+- Supabase-backed free email/password account, profile, business registration, material listing, community post, and give/receive listing flows are present in the code.
+- Public feeds show approved records only. Public impact totals are read only from records marked verified.
 
-The material finder is an educational starting point, not a safety certification or professional assessment. Confirm material history, condition, and local reuse/recycling rules before acting.
+## Business pricing and billing status
+
+The intended public pricing is:
+
+- Community: free.
+- Business Pro: $49/month.
+- Business Plus: $149/month.
+- Enterprise: custom pricing.
+
+Supabase contains deployed Stripe checkout, subscription-webhook, and billing-portal Edge Functions. However, the static website's account interface does not yet invoke these billing functions, and live Stripe credentials, configured price IDs, webhook delivery, approved-business checkout, subscription persistence, and customer billing-portal flows have not passed end-to-end production tests. Do not collect or advertise live subscription payments until those steps pass. No consumer premium membership is offered.
+
+## Backend connection and preservation gate
+
+The Supabase project currently referenced by `supabase.js` is active and has the expected foundational tables, but its current records check returned zero authenticated users, business profiles, material listings, community posts, exchange listings, and subscriptions. The only seeded records are the four subscription-tier definitions. This is a new/empty backend from the perspective of user content; it is not proof that the previous Waste Not Hub database has been migrated.
+
+Do not treat this empty project as the authoritative community database, and do not overwrite, retire, or migrate the prior Waste Not Hub service until its original database, users, stored files, and content have been located, backed up, and verified. Before connecting existing members to a replacement backend, confirm the original source of truth and complete a tested migration plan.
 
 ## Features and current limits
 
-The site includes Supabase-backed free email/password accounts, user profiles, business registration, pending surplus-material submissions, community posts, and give/receive listings. Public feeds show approved records only. The Supabase database has row-level security policies and public impact totals are read only from records marked verified.
+Direct messaging, verified image uploads, automated sales outreach, business approval tooling, end-to-end subscription checkout, and production account-confirmation testing are not yet confirmed live. Do not describe those as launched services until their respective end-to-end tests pass.
 
-Payments, paid subscription checkout, direct messaging, image uploads, automated sales outreach, and production account-confirmation testing are not yet live. Do not describe those as launched services until their respective end-to-end tests pass.
+The material finder is an educational starting point, not a safety certification or professional assessment. Confirm material history, condition, and local reuse/recycling rules before acting.
 
 ## Preservation and migration
 
@@ -70,7 +83,6 @@ This repository is a website foundation. It does not contain or replace the prio
 ## Local preview
 
 Open `index.html` in a browser. No package install or build step is required.
-
 
 ## Project wiki
 
