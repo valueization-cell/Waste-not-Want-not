@@ -445,3 +445,6 @@ body{
   .valueization-wordmark{padding:17px 10px 8px;font-size:clamp(29px,8vw,44px)}
   .pond-search-stage{background-position:center;background-size:cover}
 }
+
+/* Waste-to-Worth guide collections */
+.library-guide-strip{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin:24px 0 30px}.library-guide-strip article{padding:20px;border:1px solid rgba(184,243,107,.24);background:linear-gradient(145deg,rgba(25,54,39,.9),rgba(11,24,18,.94));border-radius:12px}.library-guide-strip article span{font:700 9px Manrope,sans-serif;letter-spacing:1.8px;color:var(--green)}.library-guide-strip h3{font:700 18px Manrope,sans-serif;margin:12px 0 8px;color:var(--cream)}.library-guide-strip p{font-size:13px;line-height:1.65;color:var(--muted);margin:0}.library-filter[data-library-filter="household"],.library-filter[data-library-filter="business"]{border-color:rgba(184,243,107,.4)}@media(max-width:720px){.library-guide-strip{grid-template-columns:1fr}.library-guide-strip article{padding:16px}}
