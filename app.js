@@ -116,9 +116,159 @@ reuseProjects.push(
  {category:"workshop",title:"Scrap wood tool and hardware sorter",materials:"Clean wood offcuts and small reusable containers",image:"https://images.unsplash.com/photo-1504148455328-c376907d081c?auto=format&fit=crop&w=900&q=85",route:"Reuse",level:"Moderate · 1 hr",steps:"Sort offcuts by size and condition. Assemble a simple non-load-bearing organizer or label small containers for screws, washers, and fittings.",safety:"Check wood for nails, splinters, and unknown coatings. Do not use the organizer as a step, shelf, or structural support."},
  {category:"building",title:"Reusable surplus-material sample library",materials:"Labeled samples of tile, flooring, trim, hardware, and fabric",image:"https://images.unsplash.com/photo-1503387762-592deb58ef4e?auto=format&fit=crop&w=900&q=85",route:"Recover",level:"Planning · 1 hr",steps:"Group clean usable offcuts by material and size. Record dimensions, condition, quantity, and any known product details. Store samples safely and make a simple searchable inventory.",safety:"Separate damaged, contaminated, or unidentified materials. Flag coatings, insulation, electrical parts, and other materials needing qualified review."}
 );
+
+// 900 additional practical second-life projects: 9 collections × 100 pairings.
+const expandedReuseCollections = [
+ {category:"home",label:"Household",image:"https://images.unsplash.com/photo-1498050108023-c5249f4df085?auto=format&fit=crop&w=900&q=85",materials:["glass jars","clean food tins","corrugated cardboard","paper bags","plastic storage tubs","old towels","cotton sheets","small wood offcuts","clean glass bottles","fabric remnants"],uses:[
+  ["drawer organizers","Measure the drawer, cut or fold the material to fit, and arrange sections so small items stay separated."],
+  ["desk supply holders","Shape or group the material into stable compartments, smooth or cover rough edges, and label each section."],
+  ["gift packaging","Cut to the needed size, fold neatly, and secure with reusable string or paper tape."],
+  ["cable and cord storage","Make loose coils, add a soft label, and keep plugs and cables dry and untangled."],
+  ["pantry or craft labels","Cut clean label pieces, write contents and dates clearly, and attach with removable ties or tape."],
+  ["cleaning cloth sets","Cut clean absorbent material into manageable squares, hem or bind fraying edges if needed, and wash before use."],
+  ["small-parts storage","Clean and dry the material, sort parts by type, label the container, and keep small pieces away from children."],
+  ["reusable shipping protection","Fold or layer clean material around a suitable item, test that it cannot shift, and reuse it for a later shipment."],
+  ["plant-care accessories","Use only material suitable for the purpose, prepare it without sharp edges, and keep water drainage and plant needs in mind."],
+  ["home repair kits","Group clean, useful offcuts or supplies by task, label the kit, and store it where it stays dry."]
+ ]},
+ {category:"garden",label:"Garden & outdoor",image:"https://images.unsplash.com/photo-1416879595882-3373a0480b5b?auto=format&fit=crop&w=900&q=85",materials:["clean plastic bottles","food tins with protected rims","known-safe pallet boards","sound reclaimed bricks","intact terracotta pieces","clean buckets","cardboard tubes","cotton fabric scraps","glass jars without chips","untreated lumber offcuts"],uses:[
+  ["plant markers","Cut weather-suitable pieces to a safe size, write plant names with a durable marker, and place them where they will not injure anyone."],
+  ["seed-starting organizers","Prepare clean sections, add suitable seed-starting mix, label varieties, and monitor moisture daily."],
+  ["lightweight tool caddies","Clean the container, protect every edge, group hand tools by use, and keep the caddy stable and dry."],
+  ["garden twine dispensers","Make a smooth opening, place a ball or spool inside, and pull out only the length needed."],
+  ["plant pot covers","Fit the material around an existing pot without blocking drainage, and remove it if water collects."],
+  ["mulch and compost sorting aids","Use clean, untreated material to mark bays or organize tools; keep unknown coatings and treated wood out of compost."],
+  ["non-structural bed edging","Arrange sound pieces on a level surface for low garden edging only; check drainage and avoid retaining soil or loads."],
+  ["bird-friendly garden features","Create a simple, stable feature using clean materials, avoid sharp edges, and clean it regularly to prevent disease."],
+  ["watering reminders and gauges","Mark a simple scale on a suitable container and use it as a visual reminder; do not rely on improvised parts for pressure or plumbing."],
+  ["garden harvest baskets","Clean and inspect a sturdy container, smooth contact surfaces, and use only for produce if its prior use and material are food-safe."]
+ ]},
+ {category:"furniture",label:"Furniture",image:"https://images.unsplash.com/photo-1499933374294-4584851497cc?auto=format&fit=crop&w=900&q=85",materials:["sound wooden crates","sturdy drawer boxes","clean cabinet doors","reclaimed shelf boards","sound chair frames","intact table tops","clean fabric offcuts","matching cabinet hardware","solid wood offcuts","undamaged storage baskets"],uses:[
+  ["bedside storage","Inspect joints and surfaces, clean thoroughly, add stable feet only if suitable, and test for wobble before use."],
+  ["entryway organizers","Sort the parts, plan a simple layout, secure components with suitable fixings, and anchor wall-mounted pieces correctly."],
+  ["small side tables","Use only sound parts, assemble a stable non-load-critical piece, and test carefully before placing light objects on it."],
+  ["drawer dividers","Measure the drawer, cut or fit dividers, sand safe wood edges, and check that pieces cannot tip or jam."],
+  ["open shelving","Check material strength and fixings, keep loads modest, and anchor the finished unit to a suitable wall."],
+  ["repair patches","Match the material and dimensions, prepare the surface, use compatible fixings or adhesive, and test the repair before normal use."],
+  ["upholstery refreshes","Use clean suitable fabric, inspect the frame first, attach evenly with appropriate tools, and avoid covering structural damage."],
+  ["modular storage cubbies","Build from matching sound components, secure joints, prevent tipping, and label each compartment."],
+  ["furniture sample boards","Arrange small finish or hardware samples on a labeled board to help future repairs and matching."],
+  ["plant stands for light pots","Create a broad stable base, protect floors from moisture, and use only for lightweight pots after a stability check."]
+ ]},
+ {category:"fashion",label:"Clothing & textiles",image:"https://images.unsplash.com/photo-1543076447-215ad9ba6923?auto=format&fit=crop&w=900&q=85",materials:["worn denim","clean cotton shirts","wool sweaters","old towels","curtain fabric","clean scarves","fabric remnants","spare buttons","usable zippers","sturdy canvas bags"],uses:[
+  ["reusable shopping totes","Cut and stitch or knot clean fabric into a bag shape, reinforce stress points, and test with light items first."],
+  ["patches for worn clothing","Cut a patch larger than the damaged area, round the corners, and stitch it securely with thread suited to the fabric."],
+  ["draft stoppers","Sew a long fabric sleeve, fill with clean dry suitable filling, close securely, and keep away from heaters and flames."],
+  ["braided rugs","Cut even strips, braid consistently, coil and stitch the braid, then add a non-slip backing if needed."],
+  ["storage pouches","Plan the size, reuse a sound zipper or closure, stitch seams securely, and turn right-side out to check the finish."],
+  ["reusable gift wrap","Cut a clean square, finish fraying edges, and fold or tie around gifts for repeated use."],
+  ["aprons and tool rolls","Choose sturdy fabric, reinforce pockets and ties, and use only for light tools that cannot puncture the material."],
+  ["quilting and patchwork panels","Wash and sort compatible fabrics, cut repeatable shapes, join with secure seams, and press according to fabric care."],
+  ["cleaning and polishing cloths","Cut absorbent fabric into squares, remove hard trims, wash, and assign cloths to appropriate household tasks."],
+  ["soft toy or cushion covers","Use clean suitable fabric, secure seams and closures, and keep small detachable parts away from young children."]
+ ]},
+ {category:"building",label:"Building materials",image:"https://images.unsplash.com/photo-1503387762-592deb58ef4e?auto=format&fit=crop&w=900&q=85",materials:["identified clean lumber offcuts","intact tile samples","sound reclaimed bricks","matching flooring pieces","clean cabinet hardware","usable doors","undamaged window hardware","clean trim offcuts","sound pavers","surplus packaging boards"],uses:[
+  ["material sample libraries","Sort by material, size, finish, and known source; label each sample and store it safely for future matching."],
+  ["repair matching kits","Group compatible pieces and record dimensions, color, profile, and product information where known."],
+  ["non-structural workshop organizers","Build a simple organizer for lightweight supplies, protect edges, and clearly mark that it is not a step or load-bearing fixture."],
+  ["tile mosaic panels","Arrange intact pieces on a suitable base, use compatible adhesive and grout as directed, and protect eyes and hands."],
+  ["garden path edging","Use sound pieces only for low, non-structural landscaping, prepare a level bed, and preserve drainage."],
+  ["hardware sorting boards","Group clean fasteners and fittings by type and size, attach sample pieces safely, and label measurements."],
+  ["cabinet refresh kits","Pair matching handles, hinges, and screws; record spacing and condition; and keep sets together for future repairs."],
+  ["reclaimed trim reference sets","Label profile, length, finish, and source where known, then store flat to prevent damage."],
+  ["small project mock-up pieces","Cut only known-safe material with suitable tools, label dimensions, and use for layout tests rather than structural work."],
+  ["surplus inventory bundles","Count and photograph clean usable stock, note condition and dimensions, and group items for reuse or donation."]
+ ]},
+ {category:"workshop",label:"Workshop",image:"https://images.unsplash.com/photo-1504148455328-c376907d081c?auto=format&fit=crop&w=900&q=85",materials:["clean jars with lids","smooth-rim tins","clean buckets","untreated wood scraps","corrugated cardboard","fabric offcuts","small clean boxes","intact drawer inserts","clean tubes and cores","identified spare fasteners"],uses:[
+  ["parts organizers","Sort small parts by type and size, label containers, and store heavy items low in stable shelving."],
+  ["measuring and layout templates","Draw a repeatable outline on clean sheet material, cut safely, and label dimensions and intended use."],
+  ["bench-top storage trays","Fit clean containers into a stable tray, keep sharp parts covered, and avoid overloading."],
+  ["abrasive-paper holders","Create labeled sections by grit, keep sheets dry and flat, and separate used abrasive from new stock."],
+  ["fastener reference cards","Arrange identified sample fasteners, record size and thread details, and keep sharp points protected."],
+  ["tool shadow-board labels","Trace tool outlines on a clean backing, label locations, and mount the board securely."],
+  ["cord and hose guides","Make smooth, rounded guides for loose storage only; do not use improvised guides near moving machinery."],
+  ["paint and finish sample racks","Store only sealed, clearly labeled products and samples; follow product storage instructions and keep away from heat."],
+  ["project offcut bins","Separate by material and known treatment, label each bin, and remove contaminated or unidentified scraps."],
+  ["small repair supply kits","Bundle compatible parts with a short contents list and safety note, then store in a dry, labeled container."]
+ ]},
+ {category:"business",label:"Business & corporate",image:"https://images.unsplash.com/photo-1497366754035-f200968a6e72?auto=format&fit=crop&w=900&q=85",materials:["clean shipping cartons","reusable pallets with known history","surplus textiles","identified metal offcuts","clean plastic totes","sound lumber offcuts","surplus display fixtures","clean packing paper","undamaged office furniture parts","clean reusable containers"],uses:[
+  ["returnable packaging systems","Sort durable containers by size, label ownership, define a return point, and track reuse cycles."],
+  ["surplus material inventory","Record type, dimensions, quantity, condition, location, and photos so staff can find usable stock before buying new."],
+  ["donation-ready material bundles","Separate clean usable items, count and label contents, confirm recipient requirements, and document handoff."],
+  ["shipping and storage stations","Use sound reusable containers, keep aisles clear, label locations, and check weight limits."],
+  ["retail display props","Clean and inspect materials, create a stable non-load-bearing display, and remove sharp or unstable parts."],
+  ["staff repair and reuse kits","Collect approved basic supplies, add simple instructions, and identify tasks that require qualified maintenance staff."],
+  ["sample and swatch libraries","Sort by material and specification, label source and condition, and make samples easy to locate."],
+  ["protective packing inserts","Cut clean suitable packaging to fit products, test movement in the carton, and avoid materials that contaminate the product."],
+  ["office organization stations","Repurpose clean boxes and containers for stationery, cables, and supplies; label and keep walkways unobstructed."],
+  ["reuse reporting records","Track incoming surplus, items reused internally, items donated, and items sent to recycling using consistent units."]
+ ]},
+ {category:"community",label:"Community & giving",image:"https://images.unsplash.com/photo-1529156069898-49953e39b3ac?auto=format&fit=crop&w=900&q=85",materials:["clean blankets and towels","usable backpacks","clean jars with lids","school-safe paper offcuts","clean craft fabric","sound garden tools","clean storage crates","usable books","identified sewing supplies","clean reusable containers"],uses:[
+  ["school craft kits","Sort clean age-appropriate supplies, remove sharp or unsuitable pieces, and label kits by activity and age range."],
+  ["community garden starter kits","Bundle clean pots, labeled tools, and seed-starting supplies; confirm what the garden accepts before donating."],
+  ["repair skill kits","Group safe basic supplies by task, include simple instructions, and flag work requiring trained help."],
+  ["household organization bundles","Pair clean containers and labels, list contents, and confirm recipient needs before distribution."],
+  ["book and learning corners","Check books for condition, sort by age or topic, and coordinate with the receiving organization."],
+  ["textile mending packs","Bundle clean fabric patches, thread, and basic sewing supplies, with needles safely contained."],
+  ["pet shelter comfort bundles","Offer only clean, intact washable textiles and confirm the shelter's current material requirements first."],
+  ["event cleanup stations","Prepare clearly labeled reusable collection containers and simple sorting signs for community events."],
+  ["neighbor-to-neighbor give-away sets","Photograph, describe, and group usable items; state condition honestly and arrange safe handoff."],
+  ["community project supply banks","Inventory donated materials, label quantities and condition, and create a simple sign-out process."]
+ ]},
+ {category:"creative",label:"Creative projects",image:"https://images.unsplash.com/photo-1513364776144-60967b0f800f?auto=format&fit=crop&w=900&q=85",materials:["clean bottle caps","paper scraps","corrugated cardboard","fabric remnants","intact tile pieces","clean jars","small wood offcuts","smooth metal lids","old book pages you own","clean packaging shapes"],uses:[
+  ["collage and mixed-media panels","Arrange clean pieces on a suitable backing, test the layout first, and use an adhesive compatible with the materials."],
+  ["mosaic art","Choose intact pieces with safe edges, plan a dry layout, use suitable adhesive, and keep sharp fragments out of reach."],
+  ["sculpture and display pieces","Build a stable lightweight form, secure all parts, and avoid sharp, heavy, or unstable elements."],
+  ["reusable party decorations","Cut and assemble clean materials into decorations, avoid small loose parts for young children, and store for reuse."],
+  ["gift tags and cards","Cut clean paper or card to size, decorate with safe materials, and use offcuts for matching envelopes or labels."],
+  ["wall art and framed designs","Arrange pieces on a backing, secure them fully, and use appropriate hanging hardware for the finished weight."],
+  ["puppet and storytelling props","Make lightweight props with smooth edges, secure attachments, and no detachable choking-sized parts."],
+  ["seasonal window decorations","Create light decorations, use removable fasteners, and keep them clear of heaters and exits."],
+  ["community art installations","Use clean, weather-suitable materials, design for stability, and get permission before installing in shared spaces."],
+  ["before-and-after learning displays","Show the original material beside its new use, label the process, and include honest notes about what could not be reused."]
+ ]}
+];
+const expandedCategoryImages = Object.fromEntries(expandedReuseCollections.map(item=>[item.category,item.image]));
+const expandedProjects = [];
+for (const collection of expandedReuseCollections) {
+ for (const material of collection.materials) {
+  for (const use of collection.uses) {
+   expandedProjects.push({
+    category:collection.category,
+    title:material[0].toUpperCase()+material.slice(1)+" → "+use[0],
+    materials:material,
+    image:collection.image,
+    route:"Reuse · Upcycle",
+    level:"Easy–Moderate · 20–90 min",
+    steps:"Inspect the "+material+" and confirm it is clean, dry, and suitable for this purpose. "+use[1]+" Finish by checking stability, labeling the result, and storing or sharing it responsibly.",
+    safety:"Use only materials with a known, suitable history. Do not reuse containers that held chemicals or fuel. Protect against sharp edges, dust, unstable loads, and unsafe finishes; seek qualified help for structural, electrical, or hazardous-material work."
+   });
+  }
+ }
+}
+reuseProjects.push(...expandedProjects);
+const expandedFilterBar=document.querySelector(".library-filters");
+if(expandedFilterBar){
+ for(const [key,label] of [["community","Community & giving"],["creative","Creative projects"]]){
+  if(!expandedFilterBar.querySelector('[data-library-filter="'+key+'"]')){
+   const button=document.createElement("button");
+   button.type="button";button.className="library-filter";button.dataset.libraryFilter=key;
+   button.setAttribute("aria-pressed","false");button.textContent=label;
+   expandedFilterBar.append(button);
+   button.addEventListener("click",()=>{
+    activeLibraryFilter=key;
+    expandedFilterBar.querySelectorAll("[data-library-filter]").forEach(item=>{
+     const active=item===button;item.classList.toggle("is-active",active);item.setAttribute("aria-pressed",String(active));
+    });
+    renderReuseLibrary();
+   });
+  }
+ }
+}
+
 function libraryCategoryMatches(project,filter){
- if(filter==="household")return ["home","garden","fashion","workshop"].includes(project.category);
- if(filter==="business")return ["building","furniture","workshop"].includes(project.category);
+ if(filter==="household")return ["home","garden","fashion","workshop","community","creative"].includes(project.category);
+ if(filter==="business")return ["building","furniture","workshop","business"].includes(project.category);
  return filter==="all"||project.category===filter;
 }
 renderReuseLibrary();
@@ -156,7 +306,7 @@ prepareEmailDraft("community-interest-form","Community interest — Waste Not Wa
     ["building","Building materials","Lumber, tile and salvage","▥"],
     ["workshop","Workshop","Tools and small projects","⚒"],
     ["business","Business & corporate","Surplus and commercial materials","▧"],
-    ["all","All ideas","Browse the full library","✳"]
+    ["community","Community & giving","Useful projects to share","♡"],["creative","Creative projects","Make something new","✳"],["all","All ideas","Browse the full library","✧"]
   ];
   const nav=document.createElement("nav");
   nav.id="idea-category-shortcuts";
