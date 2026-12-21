@@ -454,6 +454,23 @@ for(let i=0;i<thirdReuseSets.length;i++){
 }
 reuseProjects.push(...thirdReuseProjects);
 
+/* Keep the idea library free of repeated project titles.
+   Normalize spacing, punctuation, and case so cosmetic variations do not create duplicates. */
+function deduplicateReuseProjects(){
+ const seen=new Set();
+ const unique=[];
+ for(const project of reuseProjects){
+  const key=String(project.title||"").normalize("NFKC").toLowerCase()
+   .replace(/[^a-z0-9]+/g," ").trim();
+  if(!key||seen.has(key))continue;
+  seen.add(key);
+  unique.push(project);
+ }
+ reuseProjects.splice(0,reuseProjects.length,...unique);
+ return unique.length;
+}
+deduplicateReuseProjects();
+
 function libraryCategoryMatches(project,filter){
  if(filter==="household")return ["home","garden","fashion","workshop","community","creative"].includes(project.category);
  if(filter==="business")return ["building","furniture","workshop","business"].includes(project.category);
