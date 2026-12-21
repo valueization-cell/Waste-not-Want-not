@@ -454,6 +454,48 @@ for(let i=0;i<thirdReuseSets.length;i++){
 }
 reuseProjects.push(...thirdReuseProjects);
 
+
+/* Fourth expansion: 10,000 searchable project combinations.
+   10 categories × 10 material groups × 10 project formats × 10 settings.
+   These are project starters, not individually verified full tutorials. */
+const fourthReuseSets=[
+ {category:"home",materials:["glass jars","food tins with safe edges","corrugated cardboard","clean paper bags","cotton towels","old pillowcases","sound wood offcuts","clean plastic tubs","retired hangers","intact storage boxes"],uses:["drawer organizers","desk caddies","cord keepers","shelf dividers","label holders","small-part trays","gift packaging","cleaning cloth kits","charging stations","entryway catchalls"]},
+ {category:"garden",materials:["clean nursery pots","sound untreated branches","clean buckets","food-safe tubs","identified pavers","terracotta pieces with safe edges","reusable trays","clean bottles","sound crates","untreated wood offcuts"],uses:["seed-starting stations","plant markers","tool caddies","watering accessories","garden sorting trays","non-structural trellises","propagation stations","harvest baskets","small-space planters","garden supply kits"]},
+ {category:"furniture",materials:["sound drawer boxes","intact shelf boards","matching cabinet hardware","clean upholstery fabric","sound chair parts","wood offcuts","reusable brackets","clean foam offcuts","sturdy crates","retired table parts"],uses:["drawer refresh kits","small side tables","shelf organizers","repair parts assortments","fabric patch panels","storage benches for light loads","display risers","cable management pieces","furniture sample boards","non-structural room dividers"]},
+ {category:"fashion",materials:["worn denim","clean cotton shirts","old scarves","fabric remnants","spare buttons","usable zippers","clean canvas bags","retired curtains","wool sweater pieces","old belts"],uses:["patchwork panels","reusable produce bags","zipper pouches","fabric bookmarks","mending kits","soft storage sleeves","gift wraps","textile sample cards","braided accessories","cleaning cloth bundles"]},
+ {category:"building",materials:["identified lumber offcuts","intact tile samples","clean reclaimed bricks","surplus flooring pieces","matching cabinet hardware","clean trim offcuts","sound pavers","identified metal pieces","clean sample panels","reusable fastener boxes"],uses:["material sample kits","finish comparison boards","non-structural display stands","salvage inventory labels","hardware sorting trays","repair reference sets","small mock-up panels","donation-ready material lots","reuse measurement guides","project planning boards"]},
+ {category:"workshop",materials:["identified spare fasteners","clean jars","small tins","drawer inserts","wood offcuts","reusable trays","retired tool cases","clean buckets","cardboard templates","identified metal offcuts"],uses:["parts organizers","tool shadow boards","measuring templates","repair kits","workbench caddies","project sorting trays","small component displays","inventory sample sets","protective packaging inserts","maintenance supply bundles"]},
+ {category:"business",materials:["clean shipping cartons","reusable delivery totes","surplus display pieces","clean textile offcuts","identified metal parts","reusable packaging inserts","sound shelving parts","clean paper stock","intact storage tubs","surplus event signage"],uses:["surplus exchange kits","returnable packaging systems","event reuse inventories","retail display refresh kits","staff supply stations","materials sample libraries","protective shipping inserts","donation-ready surplus lots","maintenance parts cabinets","diversion evidence packs"]},
+ {category:"community",materials:["usable backpacks","clean blankets","usable books","clean craft supplies","sound garden tools","clean storage baskets","school-safe paper offcuts","clean jars","reusable containers","fabric remnants"],uses:["school supply bundles","family move-in kits","repair-day supply packs","book exchange sets","garden starter bundles","winter warmth collections","creative learning packs","sports gear lending kits","sharing-shelf assortments","volunteer welcome kits"]},
+ {category:"creative",materials:["clean bottle caps","paper scraps","cardboard offcuts","fabric remnants","intact tile pieces","clean jars","small wood pieces","smooth metal lids","clean packaging shapes","retired picture frames"],uses:["mosaic study panels","shadow-box displays","festival decorations","puppet props","classroom texture boards","handmade card kits","sculpture studies","framed upcycled artwork","window art sets","before-and-after exhibit panels"]},
+ {category:"repair",materials:["matching screws and bolts","sound hinges","clean cable ties","identified appliance knobs","spare furniture feet","clean fabric patches","sound handles","identified brackets","replacement drawer pulls","manufacturer-approved spare parts"],uses:["repair readiness kits","hardware matching boards","maintenance check stations","mending supply packs","parts identification cards","small repair organizers","furniture refresh bundles","replacement-part inventories","repair teaching samples","reuse assessment kits"]}
+};
+const fourthReuseContexts=["home use","school projects","community workshops","small business operations","office organization","market displays","neighborhood sharing","repair events","seasonal events","donation preparation"];
+const fourthReuseSafety="Inspect materials before use and confirm their previous contents and condition. Do not reuse containers that held fuel, pesticides, solvents, or unknown chemicals. Avoid sharp edges, dust, unstable loads, and unknown coatings. Reclaimed materials must not be used for structural, electrical, food-contact, or other safety-critical purposes unless suitability is verified by a qualified source. Confirm recipient needs before donating.";
+const fourthReuseProjects=[];
+for(const set of fourthReuseSets){
+ for(let materialIndex=0;materialIndex<set.materials.length;materialIndex++){
+  const material=set.materials[materialIndex];
+  for(let useIndex=0;useIndex<set.uses.length;useIndex++){
+   const use=set.uses[useIndex];
+   for(let contextIndex=0;contextIndex<fourthReuseContexts.length;contextIndex++){
+    const context=fourthReuseContexts[contextIndex];
+    fourthReuseProjects.push({
+     category:set.category,
+     title:material+" → "+use+" for "+context,
+     materials:material,
+     image:expandedCategoryImages[set.category]||"https://images.unsplash.com/photo-1532996122724-e3c354a0b15b?auto=format&fit=crop&w=900&q=85",
+     route:"Reuse · Repair · Upcycle",
+     level:"Easy–Moderate · 15–90 min",
+     steps:"Plan a "+use+" for "+context+". Inspect and clean the "+material+" first, confirm it is suitable for the intended purpose, then sort and prepare the pieces. Assemble or arrange them for the selected use, check stability and finish, and label the result so another person can understand its material and purpose.",
+     safety:fourthReuseSafety
+    });
+   }
+  }
+ }
+}
+reuseProjects.push(...fourthReuseProjects);
+
 /* Keep the idea library free of repeated project titles.
    Normalize spacing, punctuation, and case so cosmetic variations do not create duplicates. */
 function deduplicateReuseProjects(){
