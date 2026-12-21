@@ -398,6 +398,62 @@ for(const collection of secondReuseCollections){
 }
 reuseProjects.push(...secondReuseProjects);
 
+
+// Third expansion: 1,900 additional combinations (19 focused collections × 10 materials × 10 uses).
+const thirdReuseSets=[
+["home","Kitchen and pantry","clean glass jars","clean food tins","paper grocery bags","cardboard cartons","sturdy food-safe tubs","clean bottle caps","old tea towels","small wood offcuts","clean paper tubes","intact storage lids"],
+["home","Bathroom and laundry","clean cotton towels","old pillowcases","fabric remnants","sturdy baskets","clean pump bottles with known contents","cardboard tubes","small jars","retired hangers","clean plastic tubs","sound wood scraps"],
+["home","Entryway and closets","old belts","wooden hangers","shoe boxes","clean fabric scraps","small tins","sturdy cartons","old denim","drawer inserts","clean jars","surplus hooks"],
+["home","Home office","cardboard folders","clean jars","small boxes","fabric offcuts","sound wood pieces","clean tins","old binders","paper scraps","reusable packaging","intact trays"],
+["garden","Seed starting","paper cartons","clean nursery pots","cardboard tubes","small jars","clean buckets","fabric scraps","sound wood offcuts","food tins with protected rims","reusable trays","clean plastic bottles"],
+["garden","Water-wise gardening","clean buckets","food-safe containers","sound pavers","intact terracotta pieces","untreated wood scraps","clean bottles","fabric offcuts","reusable tubs","sound bricks","clean jars"],
+["garden","Outdoor organization","sound crates","clean buckets","reusable tubs","wood offcuts","cardboard tubes","clean jars","fabric remnants","retired hose sections","intact trays","sound pallets with verified history"],
+["furniture","Furniture repair","sound drawer boxes","matching cabinet hardware","clean upholstery fabric","wood offcuts","sound chair parts","intact shelf boards","clean foam offcuts","sound table parts","reusable brackets","fabric remnants"],
+["furniture","Small-space storage","shoe boxes","sound crates","drawer inserts","wood offcuts","clean tins","sturdy baskets","reusable tubs","cardboard cartons","clean jars","fabric remnants"],
+["fashion","Denim and clothing","worn denim","clean cotton shirts","wool sweater pieces","old scarves","fabric remnants","spare buttons","usable zippers","old belts","clean canvas bags","retired curtains"],
+["fashion","Textile homewares","old towels","clean sheets","curtain fabric","denim offcuts","wool scraps","clean pillowcases","fabric sample pieces","cotton shirts","canvas remnants","clean scarves"],
+["building","Salvage and finish samples","identified lumber offcuts","intact tile samples","clean reclaimed bricks","surplus flooring pieces","matching cabinet hardware","clean trim offcuts","sound pavers","reusable packaging boards","identified metal pieces","clean sample panels"],
+["building","Non-structural site organization","clean buckets","reusable crates","sound pallets with verified history","identified lumber offcuts","clean cartons","intact storage tubs","surplus signage boards","clean packing paper","sound shelving pieces","reusable fastener boxes"],
+["workshop","Tool and parts storage","clean jars","identified spare fasteners","small tins","drawer inserts","wood offcuts","clean tubes","reusable trays","retired tool cases","clean buckets","cardboard cartons"],
+["workshop","Repair and maintenance","identified metal offcuts","sound wood scraps","matching hardware","clean packaging foam","fabric offcuts","reusable containers","cardboard templates","retired tool cases","intact organizers","clean paper tubes"],
+["business","Retail and hospitality","clean shipping cartons","reusable delivery totes","surplus display pieces","clean textile offcuts","identified metal parts","clean jars","reusable packaging inserts","sound shelving parts","clean paper stock","intact storage tubs"],
+["business","Office and events","old binders","surplus event signage","clean folders","reusable crates","clean fabric banners","sound office furniture parts","clean packing paper","reusable containers","display boards","intact trays"],
+["community","Community sharing","usable backpacks","clean blankets","usable books","clean craft supplies","sound garden tools","clean storage baskets","school-safe paper offcuts","clean jars","reusable containers","fabric remnants"],
+["creative","Art and learning","clean bottle caps","paper scraps","cardboard offcuts","fabric remnants","intact tile pieces","clean jars","small wood pieces","smooth metal lids","clean packaging shapes","retired picture frames"]
+].map(([category,label,...materials])=>({category,label,materials}));
+const thirdUseSets=[
+["organizer trays","Sort items by type, make stable compartments, and label each section."],
+["labeled storage kits","Clean and dry the material, group compatible items, and add a clear contents label."],
+["repair supply bundles","Pair useful parts by task, record sizes or quantities, and store them safely."],
+["protective packaging","Fit clean material around an item, test that it cannot shift, and save the packaging for another use."],
+["reusable gift presentation","Cut or fold to size, finish rough edges, and design it to be used more than once."],
+["home and work sorting stations","Set up separate labeled sections, keep walkways clear, and make the station easy to maintain."],
+["plant and garden accessories","Use only suitable clean materials, allow drainage where needed, and check stability outdoors."],
+["community donation bundles","Confirm recipient needs, inspect condition, count contents, and label the bundle honestly."],
+["display and learning samples","Mount or arrange samples securely, identify the original material, and explain its second-life use."],
+["small project templates","Mark dimensions, cut with appropriate tools, smooth edges, and label the template's intended purpose."]
+];
+const thirdReuseProjects=[];
+for(let i=0;i<thirdReuseSets.length;i++){
+ const set=thirdReuseSets[i],uses=thirdUseSets;
+ for(const material of set.materials){
+  for(let j=0;j<uses.length;j++){
+   const use=uses[j];
+   thirdReuseProjects.push({
+    category:set.category,
+    title:material+" → "+set.label+": "+use[0],
+    materials:material,
+    image:expandedCategoryImages[set.category]||"https://images.unsplash.com/photo-1532996122724-e3c354a0b15b?auto=format&fit=crop&w=900&q=85",
+    route:"Reuse · Repair · Upcycle",
+    level:"Easy–Moderate · 15–90 min",
+    steps:"For this "+set.label.toLowerCase()+" project, first inspect the "+material+" for damage, cleanliness, and known previous use. "+use[1]+" Check the finished result for stability and suitability, then label, store, donate, or reuse it responsibly.",
+    safety:"Use only clean materials with a known suitable history. Never reuse containers that held fuel, pesticides, solvents, or unknown chemicals. Protect against sharp edges, dust, unstable loads, and unknown coatings. Do not use improvised reclaimed parts for structural, electrical, food-contact, or other safety-critical purposes without qualified verification."
+   });
+  }
+ }
+}
+reuseProjects.push(...thirdReuseProjects);
+
 function libraryCategoryMatches(project,filter){
  if(filter==="household")return ["home","garden","fashion","workshop","community","creative"].includes(project.category);
  if(filter==="business")return ["building","furniture","workshop","business"].includes(project.category);
