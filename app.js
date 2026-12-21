@@ -141,3 +141,52 @@ prepareEmailDraft("business-interest-form","Business interest — Waste Not Want
 prepareEmailDraft("community-interest-form","Community interest — Waste Not Want Not",[
  ["name","Name"],["email","Email"],["interest","Interest"]
 ]);
+
+
+// Quick category navigation near the top of the ideas finder.
+(function addIdeaCategoryNavigation(){
+  const finder=document.querySelector(".finder-section");
+  const heading=finder?.querySelector(".finder-heading");
+  if(!finder||!heading||document.querySelector("#idea-category-shortcuts"))return;
+  const categories=[
+    ["home","Household","Everyday reuse ideas","⌂"],
+    ["garden","Garden & outdoor","Planters and outdoor projects","✿"],
+    ["furniture","Furniture","Repair and refresh","▤"],
+    ["fashion","Clothing & textiles","Fabric and denim ideas","✂"],
+    ["building","Building materials","Lumber, tile and salvage","▥"],
+    ["workshop","Workshop","Tools and small projects","⚒"],
+    ["business","Business & corporate","Surplus and commercial materials","▧"],
+    ["all","All ideas","Browse the full library","✳"]
+  ];
+  const nav=document.createElement("nav");
+  nav.id="idea-category-shortcuts";
+  nav.className="idea-category-shortcuts";
+  nav.setAttribute("aria-label","Browse ideas by category");
+  nav.innerHTML='<div class="idea-category-heading"><span>JUMP STRAIGHT TO AN IDEA</span><h3>Browse by category</h3></div><div class="idea-category-grid">'+categories.map(([key,name,description,symbol])=>'<button type="button" class="idea-category-tile" data-quick-category="'+key+'"><span class="idea-category-symbol" aria-hidden="true">'+symbol+'</span><span class="idea-category-name">'+name+'</span><span class="idea-category-description">'+description+'</span><span class="idea-category-arrow" aria-hidden="true">↗</span></button>').join("")+'</div>';
+  heading.insertAdjacentElement("afterend",nav);
+  nav.addEventListener("click",event=>{
+    const button=event.target.closest("[data-quick-category]");
+    if(!button)return;
+    const key=button.dataset.quickCategory;
+    const target=document.querySelector('[data-library-filter="'+key+'"]');
+    if(target)target.click();
+    document.querySelector("#reuse-library")?.scrollIntoView({behavior:"smooth",block:"start"});
+    document.querySelector("#library-search")?.focus({preventScroll:true});
+  });
+  const style=document.createElement("style");
+  style.textContent=`
+    .idea-category-shortcuts{margin:0 0 28px;max-width:980px}
+    .idea-category-heading{margin:0 0 13px}
+    .idea-category-heading>span{font:700 9px Manrope,sans-serif;letter-spacing:2px;color:#527c3d}
+    .idea-category-heading h3{margin:5px 0 0;font:700 clamp(22px,3vw,30px) Fredoka, sans-serif;color:#17251b}
+    .idea-category-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+    .idea-category-tile{position:relative;display:flex;flex-direction:column;align-items:flex-start;min-height:124px;padding:14px;text-align:left;border:1px solid rgba(29,75,54,.2);border-radius:12px;background:rgba(255,255,255,.62);color:#17251b;cursor:pointer;transition:transform .18s ease,border-color .18s ease,background .18s ease}
+    .idea-category-tile:hover,.idea-category-tile:focus-visible{transform:translateY(-3px);border-color:#528a46;background:#fff;outline:2px solid rgba(82,138,70,.22);outline-offset:2px}
+    .idea-category-symbol{font-size:23px;line-height:1.1;color:#4f8b48;margin-bottom:10px}
+    .idea-category-name{font:700 13px Manrope,sans-serif}
+    .idea-category-description{font-size:10px;line-height:1.45;color:#5b6a5e;margin-top:5px;padding-right:12px}
+    .idea-category-arrow{position:absolute;right:12px;top:12px;color:#58834a;font-size:13px}
+    @media(max-width:650px){.idea-category-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.idea-category-tile{min-height:116px;padding:12px}.idea-category-name{font-size:12px}.idea-category-description{font-size:9px}}
+  `;
+  document.head.append(style);
+})();
