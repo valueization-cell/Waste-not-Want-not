@@ -15,36 +15,54 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 5
     steps:
-      - name: Check production and Pages URLs
+      - name: Check the deployed Pages site
         shell: bash
         run: |
           set -euo pipefail
-          urls=(
-            "https://valueization.com"
-            "https://www.valueization.com"
-            "https://waste-not-want-not.pages.dev"
-          )
-          for url in "${urls[@]}"; do
+          url="https://waste-not-want-not.pages.dev"
+          html="$(mktemp)"
+          trap 'rm -f "$html"' EXIT
+          code="$(curl --location --silent --show-error --max-time 30 --output "$html" --write-out '%{http_code}' "$url")"
+          if [ "$code" != "200" ]; then
+            echo "::error::Expected HTTP 200 from the Pages deployment, received $code"
+            cat "$html"
+            exit 1
+          fi
+          if ! grep -qi "Waste Not Want Not" "$html"; then
+            echo "::error::Expected site title was not found in the Pages deployment"
+            exit 1
+          fi
+
+      - name: Check custom-domain edge and TLS responses
+        shell: bash
+        run: |
+          set -euo pipefail
+          for url in "https://valueization.com" "https://www.valueization.com"; do
             echo "Checking $url"
             html="$(mktemp)"
             code="$(curl --location --silent --show-error --max-time 30 --output "$html" --write-out '%{http_code}' "$url")"
-            if [ "$code" != "200" ]; then
-              echo "::error::Expected HTTP 200 from $url, received $code"
+            if [ "$code" = "200" ]; then
+              if ! grep -qi "Waste Not Want Not" "$html"; then
+                echo "::error::Custom domain returned 200 but the expected site title was not found: $url"
+                rm -f "$html"
+                exit 1
+              fi
+            elif [ "$code" = "403" ] && grep -qi "Just a moment" "$html"; then
+              echo "Cloudflare managed challenge is active at $url; edge and TLS responded."
+            else
+              echo "::error::Unexpected response from $url: HTTP $code"
               cat "$html"
-              exit 1
-            fi
-            if ! grep -qi "Waste Not Want Not" "$html"; then
-              echo "::error::Expected site title was not found at $url"
+              rm -f "$html"
               exit 1
             fi
             rm -f "$html"
           done
 
-      - name: Check essential site assets
+      - name: Check essential Pages assets
         shell: bash
         run: |
           set -euo pipefail
           for asset in "/app.js" "/styles.css" "/supabase.js" "/assets/neon-water-world.svg"; do
-            echo "Checking https://valueization.com$asset"
-            curl --fail --location --silent --show-error --max-time 30 --output /dev/null "https://valueization.com$asset"
+            echo "Checking https://waste-not-want-not.pages.dev$asset"
+            curl --fail --location --silent --show-error --max-time 30 --output /dev/null "https://waste-not-want-not.pages.dev$asset"
           done
