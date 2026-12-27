@@ -21,7 +21,7 @@ function showIdeas(query){
     return;
   }
   results.removeAttribute("aria-busy");
-  const terms=q.split(/\\s+/).filter(Boolean);
+  const terms=q.split(/\s+/).filter(Boolean);
   const matches=ideas.filter(item=>{
     const searchable=[...item.terms,item.name,item.tag,item.detail].join(" ").toLowerCase();
     return terms.some(term=>searchable.includes(term)) || item.terms.some(term=>term.includes(q));
