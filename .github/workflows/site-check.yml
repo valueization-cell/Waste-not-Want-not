@@ -45,6 +45,40 @@ jobs:
           }
           console.log('Page anchors, legal pages, local assets, inquiry forms, and neon background are valid.');
           NODE
+      - name: Validate reuse library quality and uniqueness
+        run: |
+          node --input-type=module <<'NODE'
+          import { readFileSync } from 'node:fs';
+          const app = readFileSync('app.js', 'utf8');
+          const pattern = /\["(home|garden|furniture|fashion|building|workshop|household|business)","([^"]+)","([^"]+)","https?:\/\/[^"]+","([^"]+)","([^"]+)","([^"]+)","([^"]+)"\]/g;
+          const projects = [...app.matchAll(pattern)].map(match => ({
+            category: match[1],
+            title: match[2].trim(),
+            materials: match[3].trim(),
+            route: match[4].trim(),
+            level: match[5].trim(),
+            steps: match[6].trim(),
+            safety: match[7].trim()
+          }));
+          const duplicateTitles = projects
+            .map(project => project.title.toLowerCase())
+            .filter((title, index, all) => all.indexOf(title) !== index);
+          const incomplete = projects.filter(project =>
+            !project.title || !project.materials || !project.route ||
+            !project.level || project.steps.length < 40 || project.safety.length < 20
+          );
+          const researchSources = (app.match(/sourceUrl\s*:/g) || []).length;
+          if (projects.length < 150 || duplicateTitles.length || incomplete.length || researchSources < 50) {
+            console.error({
+              projectCount: projects.length,
+              duplicateTitles: [...new Set(duplicateTitles)],
+              incompleteCount: incomplete.length,
+              researchSources
+            });
+            process.exit(1);
+          }
+          console.log(`Reuse library passed: ${projects.length} unique projects, complete steps and safety notes, ${researchSources} research-source references.`);
+          NODE
       - name: Confirm public site does not call metered AI
         run: |
           if grep -q '/api/reuse' app.js; then exit 1; fi
