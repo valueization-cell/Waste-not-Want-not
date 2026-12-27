@@ -39,7 +39,7 @@ async function ensureProfile(user) {
 async function loadBusinessProfile() {
   if (!currentUser) return null;
   const { data, error } = await supabase.from("business_profiles")
-    .select("id,company_name,business_type,city,region,website,about")
+    .select("id,company_name,business_type,city,region,website,about,verification_status")
     .eq("owner_id", currentUser.id).maybeSingle();
   if (error) throw error;
   const form = byId("business-profile-form");
@@ -48,7 +48,30 @@ async function loadBusinessProfile() {
       if (form.elements[key]) form.elements[key].value = data[key] ?? "";
     }
   }
+  await updateBusinessBilling(data);
   return data;
+}
+async function updateBusinessBilling(business) {
+  const status = byId("business-billing-status");
+  const buttons = document.querySelectorAll("[data-plan]");
+  const approved = business?.verification_status === "approved";
+  buttons.forEach(button => { button.disabled = !approved; });
+  if (status) {
+    status.textContent = !business
+      ? "Register your business first. Your profile will be reviewed before checkout is enabled."
+      : approved
+        ? "Your business is approved. Choose a plan to continue to secure checkout."
+        : "Your business profile is awaiting approval. Subscription checkout stays locked until approval.";
+  }
+  const portal = byId("billing-portal-button");
+  if (portal) {
+    portal.hidden = true;
+    if (currentUser) {
+      const { data, error } = await supabase.from("business_subscriptions")
+        .select("provider_customer_id").eq("owner_id", currentUser.id).maybeSingle();
+      portal.hidden = !!error || !data?.provider_customer_id;
+    }
+  }
 }
 async function loadPublicContent() {
   const [posts, materials, exchanges, impact] = await Promise.all([
@@ -178,6 +201,7 @@ byId("business-profile-form")?.addEventListener("submit", async (event) => {
         }).eq("id", existing.data.id)
       : await supabase.from("business_profiles").insert(payload);
     if (result.error) throw result.error;
+    await loadBusinessProfile();
     message("Business profile submitted. It remains pending review until approved.");
   } catch (error) { message(error.message || "Business profile could not be saved.", true); }
   finally { button.disabled = false; }
@@ -256,4 +280,37 @@ byId("exchange-listing-form")?.addEventListener("submit", async (event) => {
     message("Your give / receive listing was submitted for review.");
   } catch (error) { message(error.message || "Exchange listing could not be saved.", true); }
   finally { button.disabled = false; }
+});
+
+
+document.querySelectorAll("[data-plan]").forEach(button => {
+  button.addEventListener("click", async () => {
+    if (!currentUser) return message("Sign in before starting business checkout.", true);
+    if (button.disabled) return;
+    button.disabled = true;
+    try {
+      const { data, error } = await supabase.functions.invoke("create-checkout-session", {
+        body: { plan_key: button.dataset.plan }
+      });
+      if (error) throw new Error(data?.error || error.message || "Checkout could not be started.");
+      if (!data?.url) throw new Error(data?.error || "Secure checkout is not configured yet.");
+      window.location.assign(data.url);
+    } catch (error) {
+      message(error.message || "Checkout could not be started.", true);
+      button.disabled = false;
+    }
+  });
+});
+byId("billing-portal-button")?.addEventListener("click", async () => {
+  const button = byId("billing-portal-button");
+  button.disabled = true;
+  try {
+    const { data, error } = await supabase.functions.invoke("create-billing-portal", { body: {} });
+    if (error) throw new Error(data?.error || error.message || "Billing management could not be opened.");
+    if (!data?.url) throw new Error(data?.error || "No billing portal is available for this account.");
+    window.location.assign(data.url);
+  } catch (error) {
+    message(error.message || "Billing management could not be opened.", true);
+    button.disabled = false;
+  }
 });
