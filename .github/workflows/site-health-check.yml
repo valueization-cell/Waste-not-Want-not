@@ -1,0 +1,50 @@
+name: Scheduled website health check
+
+on:
+  push:
+    branches: [main]
+  schedule:
+    - cron: "17 */6 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  health-check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Check production and Pages URLs
+        shell: bash
+        run: |
+          set -euo pipefail
+          urls=(
+            "https://valueization.com"
+            "https://www.valueization.com"
+            "https://waste-not-want-not.pages.dev"
+          )
+          for url in "${urls[@]}"; do
+            echo "Checking $url"
+            html="$(mktemp)"
+            code="$(curl --location --silent --show-error --max-time 30 --output "$html" --write-out '%{http_code}' "$url")"
+            if [ "$code" != "200" ]; then
+              echo "::error::Expected HTTP 200 from $url, received $code"
+              cat "$html"
+              exit 1
+            fi
+            if ! grep -qi "Waste Not Want Not" "$html"; then
+              echo "::error::Expected site title was not found at $url"
+              exit 1
+            fi
+            rm -f "$html"
+          done
+
+      - name: Check essential site assets
+        shell: bash
+        run: |
+          set -euo pipefail
+          for asset in "/app.js" "/styles.css" "/supabase.js" "/assets/neon-water-world.svg"; do
+            echo "Checking https://valueization.com$asset"
+            curl --fail --location --silent --show-error --max-time 30 --output /dev/null "https://valueization.com$asset"
+          done
