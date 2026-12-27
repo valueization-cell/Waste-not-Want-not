@@ -135,6 +135,16 @@
       <div class="account-status" id="account-status" role="status" aria-live="polite">Sign in or create an account to use community submissions.</div>
       <div class="account-dashboard" id="account-dashboard" hidden>
         <div class="account-session"><span id="account-email"></span><button class="text-link" id="signout-button" type="button">Sign out</button></div>
+        <div class="account-form business-billing" id="business-billing-panel">
+          <h3>Business subscriptions</h3>
+          <p id="business-billing-status" role="status">Register your business to begin the approval process. Consumer access remains free.</p>
+          <div class="billing-actions">
+            <button class="button button-primary" type="button" data-plan="business_pro" disabled>Business Pro · $49/month</button>
+            <button class="button button-light" type="button" data-plan="business_plus" disabled>Business Plus · $149/month</button>
+            <button class="text-link" id="billing-portal-button" type="button" hidden>Manage billing</button>
+          </div>
+          <p class="form-note">Checkout is available only after business approval and Stripe configuration. No consumer subscription is offered.</p>
+        </div>
         <div class="account-tools">
           <form class="account-form" id="business-profile-form">
             <h3>Register your business</h3>
