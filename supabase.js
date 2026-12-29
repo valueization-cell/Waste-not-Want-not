@@ -28,6 +28,8 @@ function showSession(user) {
   if (authPanel) authPanel.hidden = !!user;
   if (dashboard) dashboard.hidden = !user;
   if (byId("account-email")) byId("account-email").textContent = user?.email || "";
+  const adminPanel = byId("admin-review-panel");
+  if (adminPanel) adminPanel.hidden = user?.app_metadata?.role !== "admin";
 }
 async function ensureProfile(user) {
   const { error } = await supabase.from("profiles").upsert({
@@ -134,6 +136,7 @@ async function refreshAccount(user) {
   }
   await loadPublicContent();
   if (user) await loadAccountResources();
+  if (user?.app_metadata?.role === "admin") await loadAdminReview();
 }
 
 byId("signup-form")?.addEventListener("submit", async (event) => {
@@ -488,3 +491,158 @@ byId("impact-event-form")?.addEventListener("submit", async event => {
     button.disabled = false;
   }
 });
+
+
+async function moderateAdminRecord(table, id, updates, successMessage) {
+  try {
+    const { error } = await supabase.from(table).update(updates).eq("id", id);
+    if (error) throw error;
+    message(successMessage);
+    await loadAdminReview();
+    await loadPublicContent();
+  } catch (error) {
+    message(error.message || "The review action could not be saved.", true);
+  }
+}
+
+function addAdminAction(container, label, table, id, updates, successMessage, variant = "light") {
+  const button = document.createElement("button");
+  button.type = "button";
+  button.className = "button " + (variant === "primary" ? "button-primary" : "button-light");
+  button.textContent = label;
+  button.addEventListener("click", async () => {
+    button.disabled = true;
+    await moderateAdminRecord(table, id, updates, successMessage);
+    button.disabled = false;
+  });
+  container.append(button);
+}
+
+async function loadAdminReview() {
+  const panel = byId("admin-review-panel");
+  const queue = byId("admin-review-queue");
+  if (!panel || !queue || currentUser?.app_metadata?.role !== "admin") return;
+  queue.replaceChildren();
+  const loading = document.createElement("p");
+  loading.className = "form-note";
+  loading.textContent = "Loading pending reviews…";
+  queue.append(loading);
+  try {
+    const [businesses, materials, posts, exchanges, evidence, impacts] = await Promise.all([
+      supabase.from("business_profiles").select("id,company_name,business_type,city,region,created_at")
+        .eq("verification_status", "pending").order("created_at", { ascending: true }).limit(100),
+      supabase.from("material_listings").select("id,title,material_type,category,quantity,unit,condition,city,region,created_at")
+        .eq("publication_status", "pending").order("created_at", { ascending: true }).limit(100),
+      supabase.from("community_posts").select("id,title,body,category,created_at")
+        .eq("publication_status", "pending").order("created_at", { ascending: true }).limit(100),
+      supabase.from("exchange_listings").select("id,title,listing_type,material_type,condition,city,region,created_at")
+        .eq("publication_status", "pending").order("created_at", { ascending: true }).limit(100),
+      supabase.from("evidence_files").select("id,evidence_type,original_filename,storage_path,mime_type,created_at")
+        .eq("verified", false).order("created_at", { ascending: true }).limit(100),
+      supabase.from("impact_events").select("id,event_type,amount,unit,description,evidence_reference,evidence_file_id,created_at")
+        .eq("verification_status", "pending").order("recorded_at", { ascending: true }).limit(100)
+    ]);
+    for (const result of [businesses, materials, posts, exchanges, evidence, impacts]) {
+      if (result.error) throw result.error;
+    }
+    const items = [];
+    businesses.data.forEach(row => items.push({
+      kind: "Business profile", title: row.company_name,
+      detail: [row.business_type, row.city, row.region].filter(Boolean).join(" · "),
+      table: "business_profiles", id: row.id,
+      approve: { verification_status: "approved" }, reject: { verification_status: "suspended" },
+      approveText: "Approve business", rejectText: "Suspend"
+    }));
+    materials.data.forEach(row => items.push({
+      kind: "Material listing", title: row.title,
+      detail: [row.material_type, row.category, row.quantity == null ? "" : row.quantity + " " + (row.unit || ""), row.condition, row.city, row.region].filter(Boolean).join(" · "),
+      table: "material_listings", id: row.id,
+      approve: { publication_status: "published" }, reject: { publication_status: "rejected" },
+      approveText: "Publish listing", rejectText: "Reject"
+    }));
+    posts.data.forEach(row => items.push({
+      kind: "Community post", title: row.title,
+      detail: [row.category, row.body].filter(Boolean).join(" · "),
+      table: "community_posts", id: row.id,
+      approve: { publication_status: "published" }, reject: { publication_status: "rejected" },
+      approveText: "Publish post", rejectText: "Reject"
+    }));
+    exchanges.data.forEach(row => items.push({
+      kind: "Give / receive listing", title: row.title,
+      detail: [row.listing_type, row.material_type, row.condition, row.city, row.region].filter(Boolean).join(" · "),
+      table: "exchange_listings", id: row.id,
+      approve: { publication_status: "published" }, reject: { publication_status: "rejected" },
+      approveText: "Publish listing", rejectText: "Reject"
+    }));
+    for (const row of evidence.data) {
+      let signedUrl = "";
+      try {
+        const { data } = await supabase.storage.from("material-evidence").createSignedUrl(row.storage_path, 300);
+        signedUrl = data?.signedUrl || "";
+      } catch (_error) {}
+      items.push({
+        kind: "Evidence file", title: row.original_filename,
+        detail: row.evidence_type + " · " + row.mime_type,
+        table: "evidence_files", id: row.id, approve: { verified: true },
+        approveText: "Verify evidence", signedUrl
+      });
+    }
+    impacts.data.forEach(row => items.push({
+      kind: "Impact record", title: row.event_type.replaceAll("_", " "),
+      detail: [row.amount + " " + row.unit, row.description, row.evidence_reference].filter(Boolean).join(" · "),
+      table: "impact_events", id: row.id,
+      approve: { verified: true, verification_status: "verified" },
+      reject: { verified: false, verification_status: "rejected" },
+      approveText: "Verify impact", rejectText: "Reject"
+    }));
+    queue.replaceChildren();
+    if (!items.length) {
+      const empty = document.createElement("p");
+      empty.className = "form-note";
+      empty.textContent = "No pending items need review.";
+      queue.append(empty);
+      return;
+    }
+    const summary = document.createElement("p");
+    summary.className = "form-note";
+    summary.textContent = items.length + " pending item(s) across business profiles, listings, evidence, and impact.";
+    queue.append(summary);
+    items.forEach(item => {
+      const card = document.createElement("article");
+      card.className = "public-card admin-review-item";
+      const type = document.createElement("span");
+      type.textContent = item.kind;
+      const heading = document.createElement("h4");
+      heading.textContent = item.title || "Untitled submission";
+      const detail = document.createElement("p");
+      detail.textContent = item.detail || "No additional details supplied.";
+      card.append(type, heading, detail);
+      if (item.signedUrl) {
+        const link = document.createElement("a");
+        link.href = item.signedUrl;
+        link.target = "_blank";
+        link.rel = "noopener noreferrer";
+        link.textContent = "Open private evidence file";
+        card.append(link);
+      } else if (item.kind === "Evidence file") {
+        const unavailable = document.createElement("small");
+        unavailable.textContent = "Evidence preview link could not be created.";
+        card.append(unavailable);
+      }
+      const actions = document.createElement("div");
+      actions.className = "billing-actions";
+      if (item.approve) addAdminAction(actions, item.approveText || "Approve", item.table, item.id, item.approve, item.kind + " reviewed successfully.", "primary");
+      if (item.reject) addAdminAction(actions, item.rejectText || "Reject", item.table, item.id, item.reject, item.kind + " decision saved.");
+      card.append(actions);
+      queue.append(card);
+    });
+  } catch (error) {
+    queue.replaceChildren();
+    const failure = document.createElement("p");
+    failure.className = "form-note";
+    failure.textContent = "The review queue could not be loaded: " + (error.message || "Unknown error");
+    queue.append(failure);
+  }
+}
+
+byId("refresh-admin-review")?.addEventListener("click", loadAdminReview);
