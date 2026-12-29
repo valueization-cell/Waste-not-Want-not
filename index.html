@@ -135,6 +135,12 @@
       <div class="account-status" id="account-status" role="status" aria-live="polite">Sign in or create an account to use community submissions.</div>
       <div class="account-dashboard" id="account-dashboard" hidden>
         <div class="account-session"><span id="account-email"></span><button class="text-link" id="signout-button" type="button">Sign out</button></div>
+        <section class="account-form admin-review-panel" id="admin-review-panel" hidden aria-labelledby="admin-review-title">
+          <h3 id="admin-review-title">Administrator review queue</h3>
+          <p class="form-note">Private moderation tools for authorized administrators. Approvals publish eligible content; impact totals remain private until evidence is verified.</p>
+          <button class="button button-light" id="refresh-admin-review" type="button">Refresh review queue</button>
+          <div id="admin-review-queue" aria-live="polite"><p class="form-note">No review items loaded.</p></div>
+        </section>
         <div class="account-form business-billing" id="business-billing-panel">
           <h3>Business subscriptions</h3>
           <p id="business-billing-status" role="status">Register your business to begin the approval process. Consumer access remains free.</p>
