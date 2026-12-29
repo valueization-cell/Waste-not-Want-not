@@ -133,6 +133,7 @@ async function refreshAccount(user) {
     try { await loadBusinessProfile(); } catch (error) { message(error.message, true); }
   }
   await loadPublicContent();
+  if (user) await loadAccountResources();
 }
 
 byId("signup-form")?.addEventListener("submit", async (event) => {
@@ -311,6 +312,179 @@ byId("billing-portal-button")?.addEventListener("click", async () => {
     window.location.assign(data.url);
   } catch (error) {
     message(error.message || "Billing management could not be opened.", true);
+    button.disabled = false;
+  }
+});
+
+
+let accountMaterials = [];
+let accountRoutes = [];
+let accountEvidence = [];
+
+function fillSelect(node, rows, placeholder, labelFor) {
+  if (!node) return;
+  node.replaceChildren();
+  const first = document.createElement("option");
+  first.value = "";
+  first.textContent = placeholder;
+  node.append(first);
+  rows.forEach(row => {
+    const option = document.createElement("option");
+    option.value = row.id;
+    option.textContent = labelFor(row);
+    node.append(option);
+  });
+}
+
+function refreshEvidenceParentOptions() {
+  const kind = byId("evidence-parent-kind")?.value || "material";
+  const node = byId("evidence-parent-id");
+  if (kind === "route") {
+    fillSelect(node, accountRoutes, "Choose a partner route", row => row.partner_name + " · " + row.route_status);
+  } else {
+    fillSelect(node, accountMaterials, "Choose a material listing", row => row.title + " · " + row.condition);
+  }
+}
+
+async function loadAccountResources() {
+  if (!currentUser) return;
+  try {
+    const [materials, routes, evidence] = await Promise.all([
+      supabase.from("material_listings")
+        .select("id,title,material_type,condition,publication_status")
+        .eq("owner_id", currentUser.id).order("created_at", { ascending: false }).limit(100),
+      supabase.from("partner_routes")
+        .select("id,partner_name,partner_type,route_status,destination_city")
+        .eq("owner_id", currentUser.id).order("created_at", { ascending: false }).limit(100),
+      supabase.from("evidence_files")
+        .select("id,evidence_type,original_filename,verified,created_at")
+        .eq("owner_id", currentUser.id).order("created_at", { ascending: false }).limit(100)
+    ]);
+    if (materials.error) throw materials.error;
+    if (routes.error) throw routes.error;
+    if (evidence.error) throw evidence.error;
+    accountMaterials = materials.data || [];
+    accountRoutes = routes.data || [];
+    accountEvidence = evidence.data || [];
+    fillSelect(byId("route-material-listing"), accountMaterials, "No specific listing", row => row.title + " · " + row.condition);
+    fillSelect(byId("impact-material-listing"), accountMaterials, "None", row => row.title + " · " + row.condition);
+    fillSelect(byId("impact-partner-route"), accountRoutes, "None", row => row.partner_name + " · " + row.route_status);
+    fillSelect(byId("impact-evidence-id"), accountEvidence, "Choose uploaded evidence", row => row.evidence_type + " · " + row.original_filename + (row.verified ? " · verified" : " · pending"));
+    refreshEvidenceParentOptions();
+  } catch (error) {
+    console.warn("Account resource loading:", error.message);
+    message("Your account is signed in, but its saved listings or evidence could not be loaded.", true);
+  }
+}
+
+byId("evidence-parent-kind")?.addEventListener("change", refreshEvidenceParentOptions);
+
+byId("partner-route-form")?.addEventListener("submit", async event => {
+  event.preventDefault();
+  if (!currentUser) return message("Sign in before adding a partner route.", true);
+  const form = event.currentTarget;
+  const values = formValues(form);
+  const button = form.querySelector('button[type="submit"]');
+  button.disabled = true;
+  try {
+    const { error } = await supabase.from("partner_routes").insert({
+      owner_id: currentUser.id,
+      material_listing_id: values.material_listing_id || null,
+      partner_name: values.partner_name.trim(),
+      partner_type: values.partner_type,
+      partner_website: values.partner_website.trim() || null,
+      destination_city: values.destination_city.trim() || null,
+      notes: values.notes.trim() || null,
+      route_status: "proposed"
+    });
+    if (error) throw error;
+    form.reset();
+    await loadAccountResources();
+    message("Partner route saved as proposed. It is not marked accepted until the partner confirms.");
+  } catch (error) {
+    message(error.message || "Partner route could not be saved.", true);
+  } finally {
+    button.disabled = false;
+  }
+});
+
+byId("evidence-upload-form")?.addEventListener("submit", async event => {
+  event.preventDefault();
+  if (!currentUser) return message("Sign in before uploading evidence.", true);
+  const form = event.currentTarget;
+  const values = formValues(form);
+  const file = form.elements.evidence_file?.files?.[0];
+  const allowed = ["image/jpeg", "image/png", "image/webp", "application/pdf"];
+  if (!file) return message("Choose a JPG, PNG, WEBP, or PDF evidence file.", true);
+  if (!allowed.includes(file.type)) return message("That file type is not accepted.", true);
+  if (file.size <= 0 || file.size > 10 * 1024 * 1024) return message("Evidence files must be 10 MB or smaller.", true);
+  if (!values.parent_id) return message("Choose a material listing or partner route for this evidence.", true);
+  const safeName = file.name.replace(/[^A-Za-z0-9._-]/g, "_").slice(-150) || "evidence";
+  const storagePath = currentUser.id + "/" + crypto.randomUUID() + "-" + safeName;
+  const button = form.querySelector('button[type="submit"]');
+  button.disabled = true;
+  let uploaded = false;
+  try {
+    const { error: uploadError } = await supabase.storage.from("material-evidence")
+      .upload(storagePath, file, { contentType: file.type, upsert: false });
+    if (uploadError) throw uploadError;
+    uploaded = true;
+    const metadata = {
+      owner_id: currentUser.id,
+      material_listing_id: values.parent_kind === "material" ? values.parent_id : null,
+      partner_route_id: values.parent_kind === "route" ? values.parent_id : null,
+      evidence_type: values.evidence_type,
+      storage_path: storagePath,
+      original_filename: file.name.slice(0, 255),
+      mime_type: file.type,
+      size_bytes: file.size,
+      verified: false
+    };
+    const { error: metadataError } = await supabase.from("evidence_files").insert(metadata);
+    if (metadataError) throw metadataError;
+    form.reset();
+    await loadAccountResources();
+    message("Evidence uploaded privately and submitted for review.");
+  } catch (error) {
+    if (uploaded) await supabase.storage.from("material-evidence").remove([storagePath]);
+    message(error.message || "Evidence upload failed.", true);
+  } finally {
+    button.disabled = false;
+  }
+});
+
+byId("impact-event-form")?.addEventListener("submit", async event => {
+  event.preventDefault();
+  if (!currentUser) return message("Sign in before submitting an impact record.", true);
+  const form = event.currentTarget;
+  const values = formValues(form);
+  const amount = Number(values.amount);
+  if (!Number.isFinite(amount) || amount < 0) return message("Enter a valid non-negative impact amount.", true);
+  if (!values.evidence_file_id && !values.evidence_reference.trim()) {
+    return message("Attach an uploaded evidence file or enter a verifiable receipt/reference.", true);
+  }
+  const button = form.querySelector('button[type="submit"]');
+  button.disabled = true;
+  try {
+    const { error } = await supabase.from("impact_events").insert({
+      owner_id: currentUser.id,
+      event_type: values.event_type,
+      amount,
+      unit: values.unit.trim(),
+      description: values.description.trim() || null,
+      evidence_reference: values.evidence_reference.trim() || null,
+      evidence_file_id: values.evidence_file_id || null,
+      material_listing_id: values.material_listing_id || null,
+      partner_route_id: values.partner_route_id || null,
+      verified: false,
+      verification_status: "pending"
+    });
+    if (error) throw error;
+    form.reset();
+    message("Impact record submitted for verification. It will not affect public totals until approved.");
+  } catch (error) {
+    message(error.message || "Impact record could not be submitted.", true);
+  } finally {
     button.disabled = false;
   }
 });
