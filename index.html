@@ -191,6 +191,39 @@
             <button class="button button-primary" type="submit">Submit community post</button>
             <p class="form-note">Posts are pending review before they appear publicly.</p>
           </form>
+          <form class="account-form" id="partner-route-form">
+            <h3>Connect a reuse or donation partner</h3>
+            <label>Partner / organization name<input name="partner_name" required maxlength="180"></label>
+            <label>Partner type<select name="partner_type"><option value="reuse">Reuse</option><option value="food_recovery">Food recovery</option><option value="donation">Donation</option><option value="recycling">Recycling</option><option value="other">Other</option></select></label>
+            <label>Website<input name="partner_website" type="url" maxlength="500" placeholder="https://"></label>
+            <label>Destination city<input name="destination_city" maxlength="100"></label>
+            <label>Related material listing<select name="material_listing_id" id="route-material-listing"><option value="">No specific listing</option></select></label>
+            <label>Notes<textarea name="notes" rows="3" maxlength="3000"></textarea></label>
+            <button class="button button-primary" type="submit">Save partner route</button>
+            <p class="form-note">Routes start as proposed. A partner match is not confirmed until the receiving organization agrees.</p>
+          </form>
+          <form class="account-form" id="evidence-upload-form">
+            <h3>Upload material evidence</h3>
+            <label>Attach evidence to<select name="parent_kind" id="evidence-parent-kind" required><option value="material">Material listing</option><option value="route">Partner route</option></select></label>
+            <label>Choose listing or route<select name="parent_id" id="evidence-parent-id" required><option value="">Load your listings and routes first</option></select></label>
+            <label>Evidence type<select name="evidence_type"><option value="photo">Photo</option><option value="receipt">Receipt</option><option value="weight_ticket">Weight ticket</option><option value="acceptance_confirmation">Acceptance confirmation</option><option value="other">Other</option></select></label>
+            <label>File (JPG, PNG, WEBP, or PDF; max 10 MB)<input name="evidence_file" type="file" accept="image/jpeg,image/png,image/webp,application/pdf" required></label>
+            <button class="button button-primary" type="submit">Upload evidence securely</button>
+            <p class="form-note">Evidence is private to your account and pending review. Do not upload personal, confidential, or unrelated documents.</p>
+          </form>
+          <form class="account-form" id="impact-event-form">
+            <h3>Submit an impact record</h3>
+            <label>Impact type<select name="event_type"><option value="material_diverted">Material diverted</option><option value="donation_made">Donation made</option><option value="meal_funded">Meal funded</option><option value="person_helped">Person helped</option><option value="tree_planted">Tree planted</option><option value="co2_avoided">CO₂ avoided</option></select></label>
+            <label>Amount<input name="amount" type="number" min="0" step="0.01" required></label>
+            <label>Unit<input name="unit" maxlength="40" placeholder="lb, kg, meals, people, trees…" required></label>
+            <label>Related material listing<select name="material_listing_id" id="impact-material-listing"><option value="">None</option></select></label>
+            <label>Related partner route<select name="partner_route_id" id="impact-partner-route"><option value="">None</option></select></label>
+            <label>Evidence file<select name="evidence_file_id" id="impact-evidence-id"><option value="">Choose uploaded evidence</option></select></label>
+            <label>Evidence reference / receipt number<input name="evidence_reference" maxlength="500"></label>
+            <label>Notes<textarea name="description" rows="3" maxlength="1000"></textarea></label>
+            <button class="button button-primary" type="submit">Submit impact for verification</button>
+            <p class="form-note">Impact remains unpublished until an authorized reviewer verifies it. Only evidence-supported totals are shown publicly.</p>
+          </form>
         </div>
       </div>
       <div class="public-content">
