@@ -38,6 +38,28 @@ async function ensureProfile(user) {
   }, { onConflict: "id", ignoreDuplicates: true });
   if (error) console.warn("Profile setup:", error.message);
 }
+
+async function loadNotificationPreferences() {
+  const form = byId("notification-preferences-form");
+  if (!form || !currentUser) return;
+  const { data, error } = await supabase.from("notification_preferences")
+    .select("email_enabled,email_frequency,sms_enabled,phone_number")
+    .eq("user_id", currentUser.id).maybeSingle();
+  if (error) {
+    const status = byId("notification-preferences-status");
+    if (status) status.textContent = "Notification settings are temporarily unavailable. Please try again later.";
+    console.warn("Notification preferences:", error.message);
+    return;
+  }
+  form.elements.email_enabled.checked = !!data?.email_enabled;
+  form.elements.email_frequency.value = data?.email_frequency || "weekly";
+  form.elements.sms_enabled.checked = !!data?.sms_enabled;
+  form.elements.phone_number.value = data?.phone_number || "";
+  const status = byId("notification-preferences-status");
+  if (status) status.textContent = data
+    ? "Your notification choices are loaded. You can change them anytime."
+    : "Email and text updates are off until you choose to turn them on.";
+}
 async function loadBusinessProfile() {
   if (!currentUser) return null;
   const { data, error } = await supabase.from("business_profiles")
@@ -133,6 +155,7 @@ async function refreshAccount(user) {
   if (user) {
     await ensureProfile(user);
     try { await loadBusinessProfile(); } catch (error) { message(error.message, true); }
+    try { await loadNotificationPreferences(); } catch (error) { console.warn("Notification preferences:", error.message); }
   }
   await loadPublicContent();
   if (user) await loadAccountResources();
@@ -178,6 +201,45 @@ byId("signout-button")?.addEventListener("click", async () => {
   if (error) message(error.message, true);
   else { showSession(null); message("You have signed out."); }
 });
+
+byId("notification-preferences-form")?.addEventListener("submit", async event => {
+  event.preventDefault();
+  if (!currentUser) return message("Sign in to manage notification preferences.", true);
+  const form = event.currentTarget;
+  const emailEnabled = form.elements.email_enabled.checked;
+  const smsEnabled = form.elements.sms_enabled.checked;
+  const phoneNumber = form.elements.phone_number.value.trim();
+  if (smsEnabled && !/^\\+[1-9]\\d{7,14}$/.test(phoneNumber.replace(/[\\s().-]/g, ""))) {
+    return message("Enter a valid phone number with country code, such as +1 555 555 0123.", true);
+  }
+  const button = form.querySelector('button[type="submit"]');
+  button.disabled = true;
+  try {
+    const payload = {
+      user_id: currentUser.id,
+      email_enabled: emailEnabled,
+      email_frequency: form.elements.email_frequency.value,
+      sms_enabled: smsEnabled,
+      phone_number: smsEnabled ? phoneNumber.replace(/[\\s().-]/g, "") : null,
+      sms_consent_at: smsEnabled ? new Date().toISOString() : null,
+      sms_consent_text: smsEnabled
+        ? "I agree to receive recurring automated Waste Not Want Not SMS updates. Consent is not a condition of purchase or website use. Message frequency varies; message and data rates may apply. Reply STOP to opt out or HELP for help."
+        : null,
+      updated_at: new Date().toISOString()
+    };
+    const { error } = await supabase.from("notification_preferences")
+      .upsert(payload, { onConflict: "user_id" });
+    if (error) throw error;
+    const status = byId("notification-preferences-status");
+    if (status) status.textContent = "Your choices have been saved. Actual email and text delivery will begin once the messaging services are connected.";
+    message("Your notification preferences were saved.");
+  } catch (error) {
+    message(error.message || "Notification preferences could not be saved.", true);
+  } finally {
+    button.disabled = false;
+  }
+});
+
 byId("business-profile-form")?.addEventListener("submit", async (event) => {
   event.preventDefault();
   if (!currentUser) return message("Sign in before registering a business.", true);
