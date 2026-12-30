@@ -151,6 +151,25 @@
           </div>
           <p class="form-note">Checkout is available only after business approval and Stripe configuration. No consumer subscription is offered.</p>
         </div>
+        <form class="account-form notification-preferences" id="notification-preferences-form">
+          <h3>Good-news reminders</h3>
+          <p>Choose the positive ideas and updates you would like to receive. You are in control, and you can change these settings anytime.</p>
+          <label class="check-label"><input type="checkbox" name="email_enabled"> Send me encouraging email updates</label>
+          <label>Email frequency
+            <select name="email_frequency">
+              <option value="weekly">Weekly inspiration</option>
+              <option value="monthly">Monthly roundup</option>
+              <option value="important_only">Only important account updates</option>
+            </select>
+          </label>
+          <label class="check-label"><input type="checkbox" name="sms_enabled" id="sms-notifications-enabled"> Send me encouraging text messages (optional)</label>
+          <label>Mobile phone number
+            <input type="tel" name="phone_number" autocomplete="tel" inputmode="tel" placeholder="+1 555 555 0123">
+          </label>
+          <p class="form-note">By checking the text-message box and saving, you agree to receive recurring automated Waste Not Want Not SMS updates at the number provided. Consent is not a condition of using the website. Message frequency varies; message and data rates may apply. Reply STOP to opt out or HELP for help. You can also turn texts off here.</p>
+          <button class="button button-primary" type="submit">Save notification preferences</button>
+          <p class="form-note" id="notification-preferences-status" role="status" aria-live="polite">Email and text updates are off until you choose to turn them on.</p>
+        </form>
         <div class="account-tools">
           <form class="account-form" id="business-profile-form">
             <h3>Register your business</h3>
