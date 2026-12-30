@@ -209,7 +209,7 @@ byId("notification-preferences-form")?.addEventListener("submit", async event =>
   const emailEnabled = form.elements.email_enabled.checked;
   const smsEnabled = form.elements.sms_enabled.checked;
   const phoneNumber = form.elements.phone_number.value.trim();
-  if (smsEnabled && !/^\\+[1-9]\\d{7,14}$/.test(phoneNumber.replace(/[\\s().-]/g, ""))) {
+  if (smsEnabled && !/^\+[1-9]\d{7,14}$/.test(phoneNumber.replace(/[\s().-]/g, ""))) {
     return message("Enter a valid phone number with country code, such as +1 555 555 0123.", true);
   }
   const button = form.querySelector('button[type="submit"]');
@@ -220,7 +220,7 @@ byId("notification-preferences-form")?.addEventListener("submit", async event =>
       email_enabled: emailEnabled,
       email_frequency: form.elements.email_frequency.value,
       sms_enabled: smsEnabled,
-      phone_number: smsEnabled ? phoneNumber.replace(/[\\s().-]/g, "") : null,
+      phone_number: smsEnabled ? phoneNumber.replace(/[\s().-]/g, "") : null,
       sms_consent_at: smsEnabled ? new Date().toISOString() : null,
       sms_consent_text: smsEnabled
         ? "I agree to receive recurring automated Waste Not Want Not SMS updates. Consent is not a condition of purchase or website use. Message frequency varies; message and data rates may apply. Reply STOP to opt out or HELP for help."
