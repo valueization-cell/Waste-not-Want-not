@@ -77,25 +77,58 @@ async function loadBusinessProfile() {
 }
 async function updateBusinessBilling(business) {
   const status = byId("business-billing-status");
-  const buttons = document.querySelectorAll("[data-plan]");
-  const approved = business?.verification_status === "approved";
-  buttons.forEach(button => { button.disabled = !approved; });
-  if (status) {
-    status.textContent = !business
-      ? "Register your business first. Your profile will be reviewed before checkout is enabled."
-      : approved
-        ? "Your business is approved. Choose a plan to continue to secure checkout."
-        : "Your business profile is awaiting approval. Subscription checkout stays locked until approval.";
-  }
+  const buttons = [...document.querySelectorAll("[data-plan]")];
+  const trialButton = byId("start-business-trial");
   const portal = byId("billing-portal-button");
-  if (portal) {
-    portal.hidden = true;
-    if (currentUser) {
-      const { data, error } = await supabase.from("business_subscriptions")
-        .select("provider_customer_id").eq("owner_id", currentUser.id).maybeSingle();
-      portal.hidden = !!error || !data?.provider_customer_id;
-    }
+  buttons.forEach(button => { button.hidden = true; button.disabled = true; });
+  if (trialButton) { trialButton.hidden = true; trialButton.disabled = true; }
+  if (portal) portal.hidden = true;
+
+  if (!business) {
+    if (status) status.textContent = "Register your business first. Your profile will be reviewed before the free trial is available.";
+    return;
   }
+  if (business.verification_status !== "approved") {
+    if (status) status.textContent = "Your business profile is awaiting review. The free trial and billing options will unlock after approval.";
+    return;
+  }
+
+  const { data: subscription, error } = await supabase.from("business_subscriptions")
+    .select("id,status,trial_started_at,trial_ends_at,provider_customer_id,provider_subscription_id")
+    .eq("business_id", business.id).maybeSingle();
+  if (error) throw error;
+
+  if (!subscription) {
+    if (trialButton) { trialButton.hidden = false; trialButton.disabled = false; }
+    if (status) status.textContent = "Your business is approved. Start your 30-day Business Pro trial at no cost. No credit card is required, and no automatic charge will occur.";
+    return;
+  }
+
+  const trialEnd = subscription.trial_ends_at ? Date.parse(subscription.trial_ends_at) : NaN;
+  const hasPaidSubscription = !!subscription.provider_subscription_id &&
+    ["active", "past_due", "incomplete"].includes(subscription.status);
+
+  if (hasPaidSubscription) {
+    if (portal) portal.hidden = !subscription.provider_customer_id;
+    if (status) status.textContent = subscription.status === "active"
+      ? "Your paid business subscription is active. Manage billing any time."
+      : "Your subscription needs attention. Open billing management to review it.";
+    return;
+  }
+
+  if (subscription.status === "trialing" && Number.isFinite(trialEnd) && trialEnd > Date.now()) {
+    if (status) status.textContent = "Your free trial is active until " + new Date(trialEnd).toLocaleDateString() + ". No payment method is on file and no automatic charge will occur. You will choose whether to continue after the trial.";
+    return;
+  }
+
+  if (subscription.trial_started_at && Number.isFinite(trialEnd) && trialEnd <= Date.now()) {
+    buttons.forEach(button => { button.hidden = false; button.disabled = false; });
+    if (status) status.textContent = "Your 30-day free trial has ended. Choose a paid plan only if you want to continue. Nothing will be charged unless you complete the secure checkout.";
+    if (portal) portal.hidden = !subscription.provider_customer_id;
+    return;
+  }
+
+  if (status) status.textContent = "Your business subscription needs a review. No payment will be taken automatically. Please contact support before continuing.";
 }
 async function loadPublicContent() {
   const [posts, materials, exchanges, impact] = await Promise.all([
@@ -348,6 +381,22 @@ byId("exchange-listing-form")?.addEventListener("submit", async (event) => {
   finally { button.disabled = false; }
 });
 
+
+byId("start-business-trial")?.addEventListener("click", async event => {
+  const button = event.currentTarget;
+  if (!currentUser) return message("Sign in before starting your business trial.", true);
+  if (button.disabled) return;
+  button.disabled = true;
+  try {
+    const { data, error } = await supabase.functions.invoke("start-business-trial", { body: {} });
+    if (error) throw new Error(data?.error || error.message || "The free trial could not be started.");
+    await loadBusinessProfile();
+    message("Your 30-day free Business Pro trial has started. No card is required and no automatic charge will occur.");
+  } catch (error) {
+    message(error.message || "The free trial could not be started.", true);
+    button.disabled = false;
+  }
+});
 
 document.querySelectorAll("[data-plan]").forEach(button => {
   button.addEventListener("click", async () => {

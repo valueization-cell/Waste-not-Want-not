@@ -145,11 +145,12 @@
           <h3>Business subscriptions</h3>
           <p id="business-billing-status" role="status">Register your business to begin the approval process. Consumer access remains free.</p>
           <div class="billing-actions">
-            <button class="button button-primary" type="button" data-plan="business_pro" disabled>Business Pro · $49/month</button>
-            <button class="button button-light" type="button" data-plan="business_plus" disabled>Business Plus · $149/month</button>
+            <button class="button button-primary" id="start-business-trial" type="button" hidden>Start 30-day free trial</button>
+            <button class="button button-primary" type="button" data-plan="business_pro" hidden disabled>Continue with Business Pro · $49/month</button>
+            <button class="button button-light" type="button" data-plan="business_plus" hidden disabled>Continue with Business Plus · $149/month</button>
             <button class="text-link" id="billing-portal-button" type="button" hidden>Manage billing</button>
           </div>
-          <p class="form-note">Checkout is available only after business approval and Stripe configuration. No consumer subscription is offered.</p>
+          <p class="form-note">The 30-day Business Pro trial requires no credit card. At the end, you decide whether to continue. There is no automatic charge. Consumer access remains free.</p>
         </div>
         <form class="account-form notification-preferences" id="notification-preferences-form">
           <h3>Good-news reminders</h3>
